@@ -442,7 +442,7 @@ tr:{code:"tr",locale:"tr-TR",other:"en",otherCode:"EN",switchTo:"Switch to Engli
  bkH:"Yedek kodu",bkP:"İlerlemeni kısa bir koda çevir. Kodu not al ya da kendine gönder; başka bir cihazda ya da tarayıcıda buraya yapıştırınca ilerlemen geri gelir.",
  bkCopy:"Yedek kodunu kopyala",bkCodeAria:"Yedek kodun",bkCopied:"Kod kopyalandı. Not al ya da kendine gönder.",bkSelect:"Otomatik kopyalanamadı; kodu seçip kendin kopyala.",
  bkInLab:"Koddan geri yükle",bkInPh:"GTA6 ile başlayan kodu yapıştır",bkLoad:"Yükle",
- bkBad:"Kod geçersiz ya da eksik. Kodun tamamını kopyaladığından emin ol.",bkVer:"Bu kod rehberin farklı bir sürümünden; burada yüklenemiyor.",
+ bkBad:"Kod geçersiz ya da eksik. Kodun tamamını kopyaladığından emin ol.",bkVer:"Bu kod rehberin daha yeni bir sürümünden. Sayfayı yenileyip tekrar dene.",
  bkAsk:(n,t,ch,d)=>"Bu kod "+d+" tarihli: "+n+"/"+t+" kupa, "+ch+". Şu anki ilerlemenin yerine geçsin mi?",bkStory:"hikâye bitmiş",
  bkYes:"Evet, yükle",bkNo:"Vazgeç",bkDone:"İlerleme yüklendi."},
 en:{code:"en",locale:"en-US",other:"tr",otherCode:"TR",switchTo:"Türkçeye geç",
@@ -491,7 +491,7 @@ en:{code:"en",locale:"en-US",other:"tr",otherCode:"TR",switchTo:"Türkçeye geç
  bkH:"Backup code",bkP:"Turn your progress into a short code. Save it in your notes or send it to yourself, then paste it here on another device or browser to bring your progress back.",
  bkCopy:"Copy backup code",bkCodeAria:"Your backup code",bkCopied:"Code copied. Save it in your notes or send it to yourself.",bkSelect:"Couldn't copy automatically; select the code and copy it yourself.",
  bkInLab:"Restore from a code",bkInPh:"Paste a code starting with GTA6",bkLoad:"Load",
- bkBad:"This code is invalid or incomplete. Make sure you copied all of it.",bkVer:"This code comes from a different version of the guide and can't be loaded here.",
+ bkBad:"This code is invalid or incomplete. Make sure you copied all of it.",bkVer:"This code comes from a newer version of the guide. Refresh the page and try again.",
  bkAsk:(n,t,ch,d)=>"Backup from "+d+": "+n+"/"+t+" trophies, "+ch+". Replace your current progress with it?",bkStory:"story finished",
  bkYes:"Yes, load it",bkNo:"Cancel",bkDone:"Progress loaded."}
 };
@@ -500,7 +500,8 @@ let LANG="tr",L=L10N.tr;
 /* Kupalar. ch: 0 = chapter'dan bağımsız, 1–5 = chapter, 6 = hikâye sonrası.
    h: PSN'de gizli, ns: adı spoiler, ds: oyundaki açıklaması spoiler, sc: chapter geçilince açılır (9 = yalnızca dokununca).
    Metindeki {m3|…} Ch3 görev adı, {s1|…} Ch1 hikâye spoiler'ı, {x|…} sürpriz, {t|id} kupa bağlantısı.
-   Adı spoiler olan kupaların kimlikleri adres çubuğunda bir şey ele vermesin diye nötr. */
+   Adı spoiler olan kupaların kimlikleri adres çubuğunda bir şey ele vermesin diye nötr.
+   Liste maddeleri (cl.it, yol haritası) sıra numarasıyla kaydedilir: yeni maddeyi araya değil sona ekle, yedek kodu kayıt defterine de ekle. */
 const T=[
 {id:"stunts",n:"Cunning Stunts",g:"S",ch:0,c:"akt",d:"Complete 250 Stunts.",tr:"250 stunt tamamla.",
  when:"Serbest dolaşım açıldığı andan itibaren; çoğunu hikâye sonrasında toplu yapmak verimli.",
@@ -1164,19 +1165,29 @@ applyLang();
 
 /* ---------- yedek kodu ---------- */
 /* Kısa yedek kodu: "GTA6" + base62 (yalnız harf ve rakam; mesajlaşma uygulamaları bozmasın diye).
-   İçerik: sürüm, şema, gün, chapter ve bayraklar, kupa/spoiler/işaret bit dizileri, sıfır olmayan sayaçlar, CRC-16.
-   Sıralar verilerden türer; listeler değişirse şema baytı da değişir ve eski kodlar düzgünce reddedilir. */
-const BK=(()=>{
-  const ids=T.map(t=>t.id),ck=[],n=[];
-  T.forEach(t=>{if(t.cl)ck.push(...clKeys(t))});
+   Kod, aşağıdaki kayıt defterindeki SIRAYA göre yazılır ve kaç anahtar kullandığını da içinde taşır.
+   Kural: yeni kupa, liste maddesi, yol haritası maddesi ya da sayaç eklerken anahtarını ilgili listenin SONUNA ekle;
+   hiçbir anahtarı silme, yerini değiştirme. Böylece eski sürümlerde alınan kodlar güncellemelerden sonra da açılır.
+   Verideki bir anahtar burada yoksa konsolda uyarı çıkar. */
+const BK={
+ids:("stunts master shootist topfun races arcade pma deck waink whip goodtime challenges gunslinger pest treat actions tenpin catchme tank beginning truth "+
+ "paradise baited ch1 trust hot retail personal fair lone bowling boxes spot ch2 sneak dime lucia-pdl capital supply spin andy kenton blitz bank ch3 "+
+ "vaults sf ch4-a ch4-b ch4-c ch4 ch5-a final longroad plat").split(' '),
+ck:("master:0 master:1 master:2 master:3 master:4 master:5 master:6 master:7 master:8 topfun:0 topfun:1 topfun:2 topfun:3 topfun:4 topfun:5 topfun:6 "+
+ "topfun:7 topfun:8 topfun:9 topfun:10 topfun:11 topfun:12 topfun:13 pma:0 pma:1:0 pma:1:1 pma:2:0 pma:2:1 pma:3:0 pma:3:1 pma:4:0 pma:4:1 pma:5:0 "+
+ "pma:5:1 pma:6:0 pma:6:1 pma:7:0 pma:7:1 pma:8:0 pma:8:1 pma:9 pest:0 pest:1 pest:2 pest:3 pest:4 pest:5 pest:6 pest:7 pest:8 lone:0 lone:1 lone:2 "+
+ "lone:3 lone:4 boxes:0 boxes:1 boxes:2 boxes:3 boxes:4 boxes:5 boxes:6 boxes:7 rehab:0 rehab:1 rehab:2 rehab:3 rehab:4 sf:0 sf:1 sf:2 sf:3 sf:4 sf:5 "+
+ "sf:6 sf:7 r:0:0:0 r:0:0:1 r:0:0:2 r:0:0:3 r:0:0:4 r:0:0:5 r:0:1:0 r:0:1:1 r:0:1:2 r:0:1:3 r:0:1:4 r:0:1:5 r:0:1:6 r:0:2:0 r:0:2:1 r:0:2:2 r:0:2:3 "+
+ "r:0:2:4 r:0:2:5 r:0:2:6 r:0:2:7 r:0:3:0 r:0:3:1 r:0:3:2 r:0:4:0 r:0:4:1 r:1:0 r:1:1 r:1:2 r:2:0 r:2:1 r:2:2 p:storyDone").split(' '),
+n:("stunts shoot droneLoc races medit cards wainkLoc veh chal gangs spent crim decks garages reg bills randy vaults optional gangOps bankJobs payday smash "+
+ "stickups narc jewel vehFenced kenton underwater mags flamingo playlists styles raceGold videogames pool minigolf hoops droneTT vehBase weapons animals").split(' ')};
+(()=>{
+  const ck=[],n=[];
+  T.forEach(t=>{if(t.cl)ck.push(...clKeys(t));if(t.cnt)n.push(t.cnt.k);if(t.cl&&t.cl.sync)n.push(t.cl.sync)});
   TRD.STEPS.forEach((s,si)=>{if(s.g)s.g.forEach((g,gi)=>g.it.forEach((_,ii)=>ck.push('r:'+si+':'+gi+':'+ii)));else s.it.forEach((_,ii)=>ck.push('r:'+si+':'+ii))});
-  PCT.forEach(g=>g.it.forEach(it=>{if(it.b)ck.push('p:'+it.k)}));
-  const add=k=>{if(k&&!n.includes(k))n.push(k)};
-  T.forEach(t=>{if(t.cnt)add(t.cnt.k);if(t.cl&&t.cl.sync)add(t.cl.sync)});
-  PCT.forEach(g=>g.it.forEach(it=>{if(!it.b)add(it.k)}));
-  const str=ids.join()+'|'+ck.join()+'|'+n.join();let h=0x811c9dc5;
-  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
-  return {ids,ck,n,schema:h&255};
+  PCT.forEach(g=>g.it.forEach(it=>{if(it.b)ck.push('p:'+it.k);else n.push(it.k)}));
+  const miss=[...T.map(t=>t.id).filter(k=>!BK.ids.includes(k)),...ck.filter(k=>!BK.ck.includes(k)),...n.filter(k=>!BK.n.includes(k))];
+  if(miss.length)console.warn('Yedek kodu kayıt defterinde olmayan anahtarlar (listelerin sonuna ekle):',[...new Set(miss)]);
 })();
 const B62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',BK0=Date.UTC(2025,0,1);
 function crc16(a){let c=0xFFFF;for(const x of a){c^=x<<8;for(let i=0;i<8;i++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c}
@@ -1184,8 +1195,10 @@ function putBits(a,bits){for(let i=0;i<bits.length;i+=8){let x=0;for(let j=0;j<8
 function getBits(a,p,n){const out=[];for(let i=0;i<n;i+=8){if(p.i>=a.length)throw 0;const x=a[p.i++];for(let j=0;j<8&&i+j<n;j++)out.push(!!(x&(1<<j)))}return out}
 function putVar(a,v){v=Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Math.floor(+v||0)));do{const x=v%128;v=Math.floor(v/128);a.push(v>0?x|128:x)}while(v>0)}
 function getVar(a,p){let v=0,m=1,x;do{if(p.i>=a.length||m>2**49)throw 0;x=a[p.i++];v+=(x&127)*m;m*=128}while(x&128);return v}
+/* Biçim 2: [2, kupa sayısı, işaret sayısı, sayaç sayısı, gün(2), bayraklar, bit dizileri, sayaçlar, CRC-16(2)]. */
 function makeCode(){
-  const now=new Date(),a=[1,BK.schema],day=Math.min(65535,Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-BK0)/864e5)));
+  const now=new Date(),day=Math.min(65535,Math.max(0,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-BK0)/864e5)));
+  const a=[2];putVar(a,BK.ids.length);putVar(a,BK.ck.length);putVar(a,BK.n.length);
   const rv=BK.ids.map(id=>!!S.rev[id]),ck=BK.ck.map(k=>!!S.ck[k]),nb=BK.n.map(k=>(S.n[k]||0)>0);
   const hr=rv.some(Boolean),hc=ck.some(Boolean),hn=nb.some(Boolean);
   a.push(day>>8,day&255,(S.ch&7)|(S.all?8:0)|(hr?16:0)|(hc?32:0)|(hn?64:0));
@@ -1198,7 +1211,7 @@ function makeCode(){
   let s='';while(big>0n){s=B62[Number(big%62n)]+s;big/=62n}
   return 'GTA6'+s;
 }
-/* Geçerli bir kodsa {s, day} döner; değilse {err:'bad'} ya da başka sürümden geldiyse {err:'ver'}. */
+/* Geçerli bir kodsa {s, day} döner. Bozuk ya da eksikse {err:'bad'}; rehberin daha yeni bir sürümünden geldiyse {err:'ver'}. */
 function readCode(raw){
   const s=String(raw||'').replace(/\s+/g,'');
   if(!s.startsWith('GTA6')||s.length<10)return {err:'bad'};
@@ -1206,15 +1219,19 @@ function readCode(raw){
   const a=[];while(big>0n){a.unshift(Number(big&255n));big>>=8n}
   if(a[0]!==1||a.length<8)return {err:'bad'};
   const b=a.slice(1,-2);if(crc16(b)!==((a[a.length-2]<<8)|a[a.length-1]))return {err:'bad'};
-  if(b[0]!==1||b[1]!==BK.schema)return {err:'ver'};
   try{
-    const p={i:2},day=(b[p.i++]<<8)|b[p.i++],f=b[p.i++],ch=f&7;
+    const p={i:1};let ni,nc,nn;
+    if(b[0]===2){ni=getVar(b,p);nc=getVar(b,p);nn=getVar(b,p)}
+    else if(b[0]===1&&b[1]===229){p.i=2;ni=55;nc=109;nn=42}   /* ilk sürümün kodları */
+    else return {err:'ver'};
+    if(ni>BK.ids.length||nc>BK.ck.length||nn>BK.n.length)return {err:'ver'};
+    const day=(b[p.i++]<<8)|b[p.i++],f=b[p.i++],ch=f&7;
     if(ch<1||ch>6)throw 0;
     const o={v:2,t:Date.now(),ch,all:!!(f&8),got:{},rev:{},n:{},ck:{}};
-    getBits(b,p,BK.ids.length).forEach((v,i)=>{if(v)o.got[BK.ids[i]]=1});
-    if(f&16)getBits(b,p,BK.ids.length).forEach((v,i)=>{if(v)o.rev[BK.ids[i]]=1});
-    if(f&32)getBits(b,p,BK.ck.length).forEach((v,i)=>{if(v)o.ck[BK.ck[i]]=1});
-    if(f&64)getBits(b,p,BK.n.length).forEach((v,i)=>{if(v)o.n[BK.n[i]]=getVar(b,p)});
+    getBits(b,p,ni).forEach((v,i)=>{if(v)o.got[BK.ids[i]]=1});
+    if(f&16)getBits(b,p,ni).forEach((v,i)=>{if(v)o.rev[BK.ids[i]]=1});
+    if(f&32)getBits(b,p,nc).forEach((v,i)=>{if(v)o.ck[BK.ck[i]]=1});
+    if(f&64)getBits(b,p,nn).forEach((v,i)=>{if(v)o.n[BK.n[i]]=getVar(b,p)});
     if(p.i!==b.length)throw 0;
     return {s:o,day};
   }catch(e){return {err:'bad'}}
