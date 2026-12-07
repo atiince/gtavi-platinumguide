@@ -17,6 +17,7 @@ PS5 için Grand Theft Auto VI'nın 55 kupasını hikâyeyi spoilerlamadan anlata
 - **Yol haritası:** Altın kurallar, kaçırma riskleri ve chapter chapter yapılacaklar listesi.
 - **İlerleme takibi:** Kazanılan kupalar, sayaçlar (stunt, WAiNK, kasa…) ve konum listeleri (meditasyon noktaları, drone mekânları, çeteler, garajlar).
 - **%100 listesi:** A Long Road kupası için oyundaki 35 maddenin hepsi, ayrı bir sekmede.
+- **Yedek kodu:** İlerlemen kısa bir koda dönüşür; kodu başka bir cihazda ya da tarayıcıda yapıştırınca ilerleme geri gelir.
 - **İki dil:** Türkçe ve İngilizce. Sağ üstteki EN/TR düğmesiyle geçilir; ilerleme dil değişince korunur.
 - Arama, filtreler, cihazın temasına uyan açık ve koyu görünüm, telefona uygun tasarım.
 
@@ -26,7 +27,7 @@ Canlı sürümü aç ya da `index.html` dosyasını indirip herhangi bir tarayı
 
 Dil ilk açılışta tarayıcının diline göre seçilir; sonra seçtiğin dil hatırlanır.
 
-İlerlemen o tarayıcının yerel deposunda (localStorage) saklanır. Tarayıcı verilerini silersen ya da başka bir cihaza geçersen ilerleme taşınmaz.
+İlerlemen o tarayıcının yerel deposunda (localStorage) saklanır; hiçbir sunucuya gönderilmez. Başka bir cihaza geçmek ya da yedek almak için ayarlardaki **Yedek kodunu kopyala** düğmesine dokun ve kodu not al ya da kendine gönder. Yeni cihazda kodu **Koddan geri yükle** alanına yapıştır. Yedek kodun yokken tarayıcı verilerini silersen ilerleme kaybolur.
 
 ## Kaynaklar
 

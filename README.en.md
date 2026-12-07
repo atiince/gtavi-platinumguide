@@ -17,6 +17,7 @@ A spoiler-safe platinum guide and tracker for all 55 trophies in Grand Theft Aut
 - **Roadmap:** golden rules, missable risks and a chapter-by-chapter to-do list.
 - **Progress tracking:** earned trophies, counters (stunts, WAiNK, vaults…) and location checklists (meditation spots, drone locations, gangs, garages).
 - **100% list:** all 35 in-game items for the A Long Road trophy, in a tab of its own.
+- **Backup code:** your progress turns into a short code; paste it on another device or browser to bring your progress back.
 - **Two languages:** English and Turkish. Switch with the EN/TR button at the top right; your progress stays the same.
 - Search, filters, light and dark appearance that follows your device, and a phone-friendly layout.
 
@@ -26,7 +27,7 @@ Open the live version, or download `index.html` and open it in any browser.
 
 The language is picked from your browser's language the first time; after that, your choice is remembered.
 
-Your progress is stored in that browser's local storage (localStorage). It won't carry over if you clear your browser data or switch devices.
+Your progress is stored in that browser's local storage (localStorage) and is never sent to a server. To move to another device or keep a backup, tap **Copy backup code** in the settings and save the code in your notes or send it to yourself. On the new device, paste it into **Restore from a code**. If you clear your browser data without a backup code, your progress is lost.
 
 ## Sources
 
