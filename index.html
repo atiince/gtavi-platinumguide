@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Spoiler korumalı GTA VI (PS5) platin rehberi: 55 kupa, yol haritası, kupa kupa adım adım rehber ve %100 listesi. Spoiler-safe GTA VI platinum guide in Turkish and English.">
+<meta name="theme-color" content="#FFF6EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08181D" media="(prefers-color-scheme: dark)">
+<title>GTA VI Platin Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kısa, net, oyuncu dostu Türkçe ve İngilizce; spoiler konusunda titiz.
+   IDEA: karartılmış bir dosya gibi davranan rehber: hikâye spoilerları siyah sansür bantlarıyla örtülü, dokununca açılır.
+   PICTURE: Leonida gün batımı; kupa kazandıkça çizgili güneş denizden yükselir, ufukta Vice City silueti ve palmiyeler.
+   COLOUR and TYPE: mercan #D9344F, körfez #0C5562, güneş #FFC24D, kum #FFF6EE, sansür siyahı #000; Anton başlık ve sayılar, Manrope metin.
+   LAYOUT: tek sütun telefon uygulaması (en fazla 760px): gün batımı, chapter seçici, yapışkan sekmeler, liste ve her kupa için ayrı sayfa. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF6EE,#08181D);--ink:light-dark(#11232A,#F3ECE5);--mut:light-dark(#596A70,#9DB2B7);
+--card:light-dark(#FFFFFF,#0E242B);--line:light-dark(#EEDACB,#1E3B43);--soft:light-dark(#FFE8DB,#12313A);
+--coral:light-dark(#D9344F,#FF7388);--sea:light-dark(#0C5562,#5CC9D3);--seaInk:light-dark(#FFFFFF,#04252B);
+--hi:light-dark(#FFEAA6,#4A3D12);--warnBg:light-dark(#FFE2E6,#35161D);--redact:#000;
+--P:#8ECFE2;--G:#E2A82B;--S:#A7B2BA;--B:#BF7745}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#FFF6EE;--ink:#11232A;--mut:#596A70;--card:#FFFFFF;--line:#EEDACB;--soft:#FFE8DB;--coral:#D9344F;--sea:#0C5562;--seaInk:#FFFFFF;--hi:#FFEAA6;--warnBg:#FFE2E6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08181D;--ink:#F3ECE5;--mut:#9DB2B7;--card:#0E242B;--line:#1E3B43;--soft:#12313A;--coral:#FF7388;--sea:#5CC9D3;--seaInk:#04252B;--hi:#4A3D12;--warnBg:#35161D}}
+:root[data-theme=dark]{--bg:#08181D;--ink:#F3ECE5;--mut:#9DB2B7;--card:#0E242B;--line:#1E3B43;--soft:#12313A;--coral:#FF7388;--sea:#5CC9D3;--seaInk:#04252B;--hi:#4A3D12;--warnBg:#35161D}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:12px}
+.top h1{margin:0;font:400 clamp(24px,7.2vw,30px)/1.05 Anton,Impact,"Arial Narrow",sans-serif}
+@media(max-width:370px){.top h1{font-size:24px}}
+.top p{margin:3px 0 0;color:var(--mut);font-size:14px;font-weight:700}
+.ib{flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:22px;height:22px}
+.acts{display:flex;gap:8px;flex:none}
+.ib.lang{width:auto;min-width:44px;padding:0 11px;font:800 14px/1 Manrope,system-ui,sans-serif;letter-spacing:.03em;color:var(--ink)}
+.hero{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:11/5;background:#FF7A45;isolation:isolate}
+@media(min-width:600px){.hero{aspect-ratio:auto;height:230px}}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sun{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.palm{color:#0A2C34;fill:#0A2C34}
+.hs{position:absolute;left:18px;bottom:12px;color:#fff;text-shadow:0 1px 12px rgba(3,28,34,.6)}
+.hs .big{font:400 clamp(44px,13vw,66px)/.95 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.hs .big small{font-size:.5em;opacity:.85}
+.hs .l{font-weight:800;font-size:14px}
+.hp{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.88);color:#3A1220;border-radius:99px;padding:3px 12px;font-weight:800;font-size:13px}
+.where{margin-top:16px}
+.wh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wh h2{margin:0;font-size:18px;font-weight:800}
+.eye{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer}
+.eye svg{width:18px;height:18px}
+.eye[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.seg button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;padding:0 2px}
+.seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--seaInk)}
+.hint{margin:8px 0 0;color:var(--mut);font-size:14px}
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:8px;padding-bottom:8px}
+.tabs a{display:grid;place-items:center;height:44px;border-radius:12px;text-decoration:none;color:var(--mut);font-weight:800;font-size:15px;text-align:center;line-height:1.1}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+main{padding-bottom:72px}
+.vt{font:400 34px/1.05 Anton,Impact,sans-serif;margin:26px 0 8px;text-wrap:balance}
+.lede{margin:0 0 12px;color:var(--mut)}
+h3{font-size:20px;line-height:1.25;margin:28px 0 8px}
+/* yol haritası */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:16px 0 0}
+.facts div{background:var(--card);padding:12px 14px}
+.facts dt{font-size:13px;color:var(--mut);font-weight:700}
+.facts dd{margin:3px 0 0;font:400 22px/1.1 Anton,Impact,sans-serif}
+@media(max-width:520px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules{margin:0;padding-left:1.2em}.rules li{margin:9px 0}
+.risks{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.risk{display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--warnBg)}
+.risk>svg{flex:none;width:20px;height:20px;color:var(--coral);margin-top:3px}
+.risk p{margin:4px 0 0}
+.step{margin:28px 0}
+.sth{display:flex;gap:12px;align-items:flex-start}
+.step .no{flex:none;font:400 54px/.9 Anton,Impact,sans-serif;color:var(--coral);min-width:30px}
+.step h4{margin:4px 0 0;font-size:20px;line-height:1.25}
+.time{display:inline-block;margin-top:2px;font-weight:800;font-size:14px;color:var(--sea)}
+.step>p{margin:10px 0 0}
+.grp{margin:12px 0 0;padding:10px 14px 6px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.grp.here{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.grp h5{margin:2px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
+.gc{color:var(--mut);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.you{background:var(--coral);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800}
+.fine{font-size:14px;color:var(--mut)}
+.tl{font-weight:800;color:var(--sea);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* kupa listesi */
+.find{margin-top:18px;display:grid;gap:8px}
+.search{position:relative}
+.search input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Manrope,system-ui,sans-serif;padding:0 14px 0 44px}
+.search svg{position:absolute;left:14px;top:14px;width:20px;height:20px;color:var(--mut);pointer-events:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+.chips::-webkit-scrollbar{display:none}
+.chips>span{flex:none;align-self:center;font-size:13px;font-weight:800;color:var(--mut);margin-right:2px}
+.chip{flex:none;height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{margin:12px 0 0;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.link{background:none;border:0;padding:8px 0;color:var(--sea);font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sec{margin-top:30px}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sh h2{margin:0;font:400 32px/1.05 Anton,Impact,sans-serif}
+.cnt{font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums}
+.sd{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.tr{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:stretch}
+.tog{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;padding:14px 6px 14px 0;cursor:pointer}
+.medal{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.medal svg{width:21px;height:21px}
+.mP{background:var(--P);color:#0C3A47}.mG{background:var(--G);color:#3B2600}.mS{background:var(--S);color:#1E2A31}.mB{background:var(--B);color:#FFF4EA}
+.tt{flex:1;display:grid;gap:3px}
+.nm{font-weight:800;font-size:17px;line-height:1.25}
+.redact{display:inline-flex;align-items:center;gap:7px;justify-self:start;background:var(--redact);color:#fff;border-radius:3px;padding:3px 12px 3px 9px;font-size:14px;font-weight:800;box-shadow:0 0 0 1px light-dark(transparent,#2F4A52)}
+.redact svg{width:13px;height:13px}
+.sum{color:var(--mut);font-size:15px;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;padding:1px 9px;border-radius:99px;background:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag svg{width:13px;height:13px}
+.tag.w{background:var(--warnBg);color:var(--coral)}
+.tag.h{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
+.chev{flex:none;width:18px;height:18px;margin-top:11px;color:var(--mut)}
+.earn{flex:none;width:52px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--mut)}
+.ring{width:32px;height:32px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;color:transparent}
+.ring svg{width:18px;height:18px}
+.tr.got .ring{background:var(--sea);border-color:var(--sea);color:var(--seaInk)}
+.tr.got .tt,.tr.got .medal{opacity:.62}
+.earn.auto{cursor:default}
+.empty{margin:28px 0;color:var(--mut)}
+/* kupa sayfası */
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;text-decoration:none}
+.back svg{width:20px;height:20px}
+.pos{color:var(--mut);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.dstrip{margin-top:12px}
+.dstrip p{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--mut)}
+.dchip{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.dchip svg{width:12px;height:12px}
+.dchip .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.mP{background:var(--P)}.dot.mG{background:var(--G)}.dot.mS{background:var(--S)}.dot.mB{background:var(--B)}
+.dchip.got{color:var(--mut)}
+.dchip[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dh{display:flex;gap:14px;align-items:flex-start;margin-top:22px}
+.dh .medal{width:56px;height:56px}.dh .medal svg{width:28px;height:28px}
+.dh h2{margin:0;font:400 34px/1.05 Anton,Impact,sans-serif;text-wrap:balance}
+.dh h2.redact{font:800 17px/1.3 Manrope,system-ui,sans-serif;padding:6px 14px 6px 11px;margin-top:6px}
+.dsum{margin:6px 0 0;font-size:17px}
+.dtags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.earnbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:16px;border-radius:16px;border:2px solid var(--sea);background:transparent;color:var(--sea);font-weight:800;font-size:16px;cursor:pointer}
+.earnbig svg{width:20px;height:20px}
+.earnbig[aria-pressed=true]{background:var(--sea);color:var(--seaInk)}
+.earnbig:disabled{cursor:default;border-color:var(--line);color:var(--mut)}
+.od{margin:14px 0 0;font-style:italic;color:var(--mut)}
+.dsec h3{display:flex;align-items:center;gap:8px;font-size:19px;margin:26px 0 8px}
+.dsec p{margin:0}
+.prep{margin:0;padding-left:1.2em}.prep li{margin:6px 0}
+.steps{margin:6px 0;padding-left:1.4em}
+.steps li{margin:9px 0;padding-left:4px}
+.steps li::marker{font-weight:800;color:var(--coral)}
+.loc{list-style:none;margin:6px 0;padding:0;border-top:1px solid var(--line)}
+.loc li{padding:10px 0;border-bottom:1px solid var(--line)}
+.sp{position:relative;display:inline-flex;align-items:center;gap:5px;vertical-align:1px;background:var(--redact);color:#fff;border:0;border-radius:3px;padding:0 9px 0 7px;min-height:26px;font:800 13px/1 Manrope,system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 0 0 1px light-dark(transparent,#2F4A52)}
+.sp::after{content:"";position:absolute;inset:-9px -3px}
+.sp svg{width:12px;height:12px}
+.spo{background:var(--hi);border-radius:3px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px}
+.note p{margin:0}
+.note>svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--coral)}
+.note.warn{background:var(--warnBg)}.note.tip{background:var(--soft)}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px dashed var(--mut);background:none;font-weight:800;font-size:14px;cursor:pointer;margin-top:22px}
+.ghost svg{width:18px;height:18px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+.mtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--mut)}
+.mtop b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctr{display:flex;align-items:center;gap:8px}
+.ctr button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font:800 22px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.ctr input{width:110px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 17px Manrope,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.ctr input::-webkit-inner-spin-button{-webkit-appearance:none}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#E8436B,#FF8A45,#FFC24D)}
+.full .bar i{background:var(--sea)}
+.cl{list-style:none;margin:6px 0;padding:0}
+.cl li{display:flex;gap:6px;align-items:flex-start}
+.ckb{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;margin-left:-8px}
+.ckb i{width:24px;height:24px;border-radius:7px;border:2px solid var(--mut);display:grid;place-items:center;color:transparent}
+.ckb i svg{width:16px;height:16px}
+.ckb[aria-pressed=true] i{background:var(--sea);border-color:var(--sea);color:var(--seaInk)}
+.ckb:disabled{cursor:default}
+.ckt{padding-top:10px}
+.ckt b{display:block}
+.cid{display:block;font-size:14px;color:var(--mut)}
+.ckb[aria-pressed=true]+.ckt{color:var(--mut)}
+.cl li.ci{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+.slots{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.slot{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;cursor:pointer}
+.slot svg{width:16px;height:16px}
+.slot[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--seaInk)}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px}
+.pn a{display:block;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;color:var(--mut);font-weight:700}
+.pn a b{display:block;color:var(--ink);font-size:15px;margin-top:2px;overflow-wrap:anywhere}
+.pn a.nx{text-align:right}
+.pn a .sp{margin-top:4px}
+/* %100 */
+.psum{margin:16px 0 6px;padding:16px 18px;border-radius:20px;background:var(--sea);color:var(--seaInk)}
+.psum .n{font:400 46px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.psum .bar{background:rgba(255,255,255,.25)}
+.plist{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.pi{padding:14px 0;border-bottom:1px solid var(--line)}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pn2{font-weight:800;font-size:16px}
+.pv{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pi.ok .pv{color:var(--sea)}
+.pe{font-size:13px;color:var(--mut)}
+.pi .ctr{margin-top:8px}
+.ptip{margin:8px 0 0;font-size:14px;color:var(--mut)}
+/* ayarlar */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,20,24,.55)}
+.panel{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:16px 18px 30px}
+.panel .top{padding-top:0}
+.panel h3{font-size:17px;margin:20px 0 4px}
+.panel p{margin:4px 0}
+.danger{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--coral);color:#fff;font-weight:800;cursor:pointer;margin:8px 8px 0 0}
+.src{margin:6px 0;padding-left:1.2em}.src li{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 data-i="appTitle">GTA VI platin rehberi</h1>
+      <p data-i="appSub">PS5, 55 kupa, spoiler korumalı</p>
+    </div>
+    <div class="acts">
+    <button type="button" class="ib lang" id="langBtn" data-act="lang" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
+    <button type="button" class="ib" id="gear" data-act="sheet" data-ia="settingsAria" aria-label="Ayarlar ve kayıt durumu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.3 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.5h4l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="heroT">
+      <title id="heroT" data-i="heroTitle">Leonida gün batımı: kupa kazandıkça güneş denizden yükselir</title>
+      <defs>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8436B"/><stop offset=".55" stop-color="#FF7E45"/><stop offset="1" stop-color="#FFC24D"/></linearGradient>
+        <linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".55" stop-color="#FFD45E"/><stop offset="1" stop-color="#FF9B3D"/></linearGradient>
+        <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#127080"/><stop offset="1" stop-color="#073742"/></linearGradient>
+        <mask id="mStripe" maskUnits="userSpaceOnUse" x="370" y="60" width="120" height="120">
+          <rect x="370" y="60" width="120" height="120" fill="#fff"/>
+          <rect x="370" y="122" width="120" height="3" fill="#000"/>
+          <rect x="370" y="131" width="120" height="4" fill="#000"/>
+          <rect x="370" y="141" width="120" height="5" fill="#000"/>
+          <rect x="370" y="152" width="120" height="6" fill="#000"/>
+        </mask>
+        <clipPath id="cSky"><rect width="800" height="118"/></clipPath>
+        <symbol id="palm" viewBox="0 0 120 200">
+          <path d="M64 200C66 160 56 118 60 74" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          <path d="M60 74C44 62 22 62 4 78C22 66 42 68 58 80Z"/>
+          <path d="M60 74C48 52 30 40 10 40C30 46 46 58 56 78Z"/>
+          <path d="M60 74C62 50 72 32 88 22C76 38 66 54 62 78Z"/>
+          <path d="M60 74C78 54 100 50 118 56C98 58 80 64 64 80Z"/>
+          <path d="M60 74C80 72 100 84 112 104C96 88 80 82 62 80Z"/>
+        </symbol>
+      </defs>
+      <rect width="800" height="118" fill="url(#gSky)"/>
+      <g fill="#B5305C" opacity=".5">
+        <rect x="208" y="100" width="10" height="18"/><rect x="220" y="88" width="14" height="30"/><rect x="236" y="96" width="8" height="22"/><rect x="246" y="76" width="16" height="42"/><rect x="264" y="92" width="10" height="26"/><rect x="276" y="84" width="12" height="34"/><rect x="290" y="98" width="9" height="20"/><rect x="301" y="90" width="14" height="28"/><rect x="317" y="102" width="8" height="16"/><rect x="327" y="96" width="12" height="22"/>
+      </g>
+      <g clip-path="url(#cSky)"><g id="sun" style="transform:translateY(34px)"><circle cx="430" cy="118" r="44" fill="url(#gSun)" mask="url(#mStripe)"/></g></g>
+      <rect y="118" width="800" height="82" fill="url(#gSea)"/>
+      <g fill="#FFD27A" opacity=".5"><rect x="370" y="124" width="120" height="3" rx="1.5"/><rect x="382" y="134" width="96" height="3" rx="1.5"/><rect x="393" y="144" width="74" height="3" rx="1.5"/><rect x="403" y="154" width="54" height="3" rx="1.5"/><rect x="412" y="164" width="36" height="3" rx="1.5"/></g>
+      <path d="M470 200C520 176 640 170 800 178V200Z" fill="#E9A862"/>
+      <use href="#palm" class="palm" x="520" y="40" width="90" height="150"/>
+      <use href="#palm" class="palm" x="580" y="70" width="66" height="116"/>
+    </svg>
+    <div class="hp" id="hp">%100 listesi 0/35</div>
+    <div class="hs"><div class="big"><span id="hGot">0</span><small>/55</small></div><div class="l" id="hLab">kupa kazandın</div></div>
+  </div>
+
+  <section class="where" aria-labelledby="whereT">
+    <div class="wh">
+      <h2 id="whereT" data-i="where">Hikâyede neredesin?</h2>
+      <button type="button" class="eye" id="allBtn" data-act="all" aria-pressed="false"></button>
+    </div>
+    <div class="seg" id="seg" role="group" aria-labelledby="whereT">
+      <button type="button" data-act="ch" data-v="1" aria-pressed="false">Ch 1</button>
+      <button type="button" data-act="ch" data-v="2" aria-pressed="false">Ch 2</button>
+      <button type="button" data-act="ch" data-v="3" aria-pressed="false">Ch 3</button>
+      <button type="button" data-act="ch" data-v="4" aria-pressed="false">Ch 4</button>
+      <button type="button" data-act="ch" data-v="5" aria-pressed="false">Ch 5</button>
+      <button type="button" data-act="ch" data-v="6" aria-pressed="false" data-i="chDone">Bitti</button>
+    </div>
+    <p class="hint" data-i="whereHint">Geçtiğin chapter'ların spoilerları kendiliğinden açılır. Tek tek açmak için siyah banda dokun.</p>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="Görünümler" data-ia="tabsAria"><div class="wrap">
+  <a href="#yol-haritasi" data-i="tabRoad">Yol haritası</a><a href="#kupalar" data-i="tabTrophies">Kupalar</a><a href="#yuzde-yuz" data-i="tabPct">%100 listesi</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="v-yol-haritasi" class="view" hidden aria-label="Yol haritası" data-ia="tabRoad"><div id="road"></div></section>
+
+  <section id="v-kupalar" class="view" hidden aria-label="Kupalar" data-ia="tabTrophies">
+    <div class="find">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5L21 21"/></svg>
+        <input id="q" type="search" placeholder="Kupa ara: ad, görev, karakter…" aria-label="Kupa ara" data-ip="searchPh" data-ia="searchAria" autocomplete="off">
+      </div>
+      <div class="chips" id="fs"></div>
+      <div class="chips" id="fg"></div>
+      <div class="chips" id="fc"></div>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div id="tlist"></div>
+  </section>
+
+  <section id="v-kupa" class="view" hidden aria-label="Kupa rehberi" data-ia="trophyGuide"><div id="detail"></div></section>
+
+  <section id="v-yuzde-yuz" class="view" hidden aria-label="%100 listesi" data-ia="tabPct">
+    <h2 class="vt" data-i="pctTitle">%100 tamamlanma listesi</h2>
+    <p class="lede" data-ih="pctLede">A Long Road kupası için oyundaki 35 madde. Liste oyunda hikâye bitince Progress &gt; Stats &gt; 100% Completion altında görünür, ama hikâye boyunca yaptıkların sayılır. Hiçbir madde kaçırılamaz.</p>
+    <div class="psum"><div><span class="n" id="pDone">0/35</span> <span data-i="pctDone">madde tamam</span></div><div class="bar"><i id="pBar" style="width:0%"></i></div></div>
+    <p class="fine" data-i="pctFine">Kupalarla ortak olan sayaçlar (stunt, yarış, WAiNK, meditasyon, kart, challenge, kasa, işaretli banknot, poligon) iki tarafta birlikte güncellenir.</p>
+    <div id="plist"></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="top">
+      <h2 id="sheetT" style="margin:0;font:400 28px/1.05 Anton,Impact,sans-serif" data-i="settings">Ayarlar</h2>
+      <button type="button" class="ib" id="closeBtn" data-act="close" aria-label="Kapat" data-ia="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <h3 data-i="saveH">Kayıt</h3>
+    <p id="sync">İlerlemen bu cihazda saklanıyor.</p>
+    <h3 data-i="spoilersH">Spoilerlar</h3>
+    <p data-i="spoilersP">“Spoilerlar gizli” düğmesi hikâye spoilerlarını, görev adlarını ve gizli kupa adlarını topluca açıp kapatır. Kazandığın kupaların spoilerları kendiliğinden açılır.</p>
+    <h3 data-i="resetH">İlerlemeyi sıfırla</h3>
+    <p data-i="resetP">Kazanılan kupalar, sayaçlar, işaretler ve bulunduğun chapter silinir.</p>
+    <button type="button" class="danger" data-act="reset" data-i="resetBtn">İlerlemeyi sıfırla</button>
+    <div id="resetAsk" hidden><p data-ih="resetAsk"><b>Emin misin?</b> Bu işlem geri alınamaz.</p><button type="button" class="danger" data-act="reset-yes" data-i="resetYes">Evet, sıfırla</button><button type="button" class="ghost" data-act="reset-no" data-i="resetNo">Vazgeç</button></div>
+    <h3 data-i="sourcesH">Kaynaklar</h3>
+    <ul class="src">
+      <li><a href="https://www.powerpyx.com/?p=368070">PowerPyx: kupa rehberi ve yol haritası</a></li>
+      <li><a href="https://www.powerpyx.com/?p=374397">PowerPyx: %100 kontrol listesi</a></li>
+      <li><a href="https://www.powerpyx.com/?p=374431">PowerPyx: Strangers &amp; Freaks</a></li>
+      <li><a href="https://www.powerpyx.com/?p=370569">PowerPyx: meditasyon noktaları</a></li>
+      <li><a href="https://www.gtabase.com/gta-6/achievements">GTABase: kupa ve başarım listesi</a></li>
+      <li><a href="https://alcasthq.com/?p=87554">AlcastHQ: kupa listesi</a></li>
+      <li><a href="https://bloxodes.com/articles/gta-6-missable-trophies-and-missions">Bloxodes: kaçırılabilir görevler</a></li>
+      <li><a href="https://www.theclick.gg/?p=119127">TheClick: Top Fun drone mekânları</a></li>
+    </ul>
+    <p class="fine" data-i="sheetFine">Rehber, 30 Kasım 2026 itibarıyla bu topluluk rehberlerine dayanıyor. Bazı gizli kupa koşulları yamalarla değişebilir; şüphede oyundaki kupa listesini esas al. Resmî bir Rockstar Games ürünü değildir.</p>
+  </div>
+</div>
+
+<script>
+{
+const IC={
+lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>',
+check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></svg>',
+cup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12v2h3v2.5a4.5 4.5 0 0 1-4.1 4.5 6 6 0 0 1-3.9 3.4V18h3v3H8v-3h3v-2.6A6 6 0 0 1 7.1 12 4.5 4.5 0 0 1 3 7.5V5h3V3Zm12 4v3.6a2.5 2.5 0 0 0 1-2.1V7h-1ZM5 7v1.5a2.5 2.5 0 0 0 1 2.1V7H5Z"/></svg>',
+warn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2 1 21h22L12 2Zm1 15h-2v2h2v-2Zm0-8h-2v6h2V9Z"/></svg>',
+eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6.5 5 2.7 9.1 1.5 12c1.2 2.9 5 7 10.5 7s9.3-4.1 10.5-7C21.3 9.1 17.5 5 12 5Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>',
+eyeOff:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 5C6.5 5 2.7 9.1 1.5 12c1.2 2.9 5 7 10.5 7s9.3-4.1 10.5-7C21.3 9.1 17.5 5 12 5Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3.5 3.5l17 17"/></svg>',
+next:'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>',
+prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></svg>'
+};
+/* Arayüz metinleri. Veri metinleri (kupa rehberleri, yol haritası) için İngilizce karşılıklar aşağıdaki EN'de. */
+const L10N={
+tr:{code:"tr",locale:"tr-TR",other:"en",otherCode:"EN",switchTo:"Switch to English",
+ title:"GTA VI Platin Rehberi",appTitle:"GTA VI platin rehberi",appSub:"PS5, 55 kupa, spoiler korumalı",
+ settingsAria:"Ayarlar ve kayıt durumu",heroTitle:"Leonida gün batımı: kupa kazandıkça güneş denizden yükselir",
+ where:"Hikâyede neredesin?",chDone:"Bitti",
+ whereHint:"Geçtiğin chapter'ların spoilerları kendiliğinden açılır. Tek tek açmak için siyah banda dokun.",
+ tabsAria:"Görünümler",tabRoad:"Yol haritası",tabTrophies:"Kupalar",tabPct:"%100 listesi",trophyGuide:"Kupa rehberi",
+ searchPh:"Kupa ara: ad, görev, karakter…",searchAria:"Kupa ara",
+ pctTitle:"%100 tamamlanma listesi",
+ pctLede:"A Long Road kupası için oyundaki 35 madde. Liste oyunda hikâye bitince Progress &gt; Stats &gt; 100% Completion altında görünür, ama hikâye boyunca yaptıkların sayılır. Hiçbir madde kaçırılamaz.",
+ pctDone:"madde tamam",
+ pctFine:"Kupalarla ortak olan sayaçlar (stunt, yarış, WAiNK, meditasyon, kart, challenge, kasa, işaretli banknot, poligon) iki tarafta birlikte güncellenir.",
+ settings:"Ayarlar",close:"Kapat",saveH:"Kayıt",spoilersH:"Spoilerlar",
+ spoilersP:"“Spoilerlar gizli” düğmesi hikâye spoilerlarını, görev adlarını ve gizli kupa adlarını topluca açıp kapatır. Kazandığın kupaların spoilerları kendiliğinden açılır.",
+ resetH:"İlerlemeyi sıfırla",resetP:"Kazanılan kupalar, sayaçlar, işaretler ve bulunduğun chapter silinir.",resetBtn:"İlerlemeyi sıfırla",
+ resetAsk:"<b>Emin misin?</b> Bu işlem geri alınamaz.",resetYes:"Evet, sıfırla",resetNo:"Vazgeç",sourcesH:"Kaynaklar",
+ src:["PowerPyx: kupa rehberi ve yol haritası","PowerPyx: %100 kontrol listesi","PowerPyx: Strangers & Freaks","PowerPyx: meditasyon noktaları","GTABase: kupa ve başarım listesi","AlcastHQ: kupa listesi","Bloxodes: kaçırılabilir görevler","TheClick: Top Fun drone mekânları"],
+ sheetFine:"Rehber, 30 Kasım 2026 itibarıyla bu topluluk rehberlerine dayanıyor. Bazı gizli kupa koşulları yamalarla değişebilir; şüphede oyundaki kupa listesini esas al. Resmî bir Rockstar Games ürünü değildir.",
+ sync:{local:"İlerlemen yalnızca bu tarayıcıda saklanıyor.",cloud:"İlerlemen Claude hesabına kaydediliyor; başka cihazda açtığında da görünür.",saving:"Kaydediliyor…",slow:"Hesabına şu an ulaşılamıyor; değişiklikler bu cihazda tutuluyor.",error:"Son değişiklik hesabına kaydedilemedi; bir sonraki değişiklikte yeniden denenecek."},
+ GR:{P:"Platin",G:"Altın",S:"Gümüş",B:"Bronz"},
+ CAT:{hik:"Hikâye",yan:"Yan görev",akt:"Aktivite",kes:"Keşif",suc:"Soygun",gen:"Para ve genel"},
+ who:{},medal:g=>g+" kupa",chAny:"Chapter'dan bağımsız",chPost:"Hikâye sonrası",
+ hiddenTrophy:"Gizli kupa",openHidden:"Gizli kupanın sayfasını aç",
+ pillM:n=>"Ch"+n+" görevi",pillS:n=>"Ch"+n+" spoiler",pillX:"Sürpriz",reveal:l=>"Spoiler'ı aç: "+l,
+ counter:"Sayaç",total:v=>"toplam "+v,dec:(l,s)=>l+": "+s+" azalt",inc:(l,s)=>l+": "+s+" artır",
+ caution:"Dikkat",nameSp:"Adı spoiler",platAuto:"Diğer 54 kupa işaretlenince kendiliğinden gelir",
+ unmark:"Kazanıldı işaretini kaldır",mark:"Kazanıldı olarak işaretle",
+ fStatus:"Durum",fTrophy:"Kupa",fType:"Tür",fAll:"Hepsi",fLeft:"Kalan",fNow:"Şimdi yapılabilir",fDone:"Kazanılan",fHidden:"PSN'de gizli",
+ ahead:"Henüz bu chapter'a gelmedin; görev adları ve hikâye kupaları gizli.",youHere:"Şu an buradasın",
+ empty:"Bu aramaya ya da filtreye uyan kupa yok.",showing:n=>n+" kupa gösteriliyor",clearF:"Filtreleri temizle",
+ psnHidden:"PSN'de gizli kupa",earned:"Kazanıldı",platWait:"Diğer 54 kupa bitince kendiliğinden gelir",
+ earnedUndo:"Kazanıldı (geri almak için dokun)",markBig:"Kazandım olarak işaretle",
+ back:"Kupalar",pos:(i,n)=>"Kupa "+i+"/"+n,sibs:c=>c+" kupaları",od:"Oyundaki açıklama",odSp:"Oyundaki açıklama spoiler",
+ storyWhen:c=>c+" ana hikâyesi; görevi oynadıkça kendiliğinden gelir.",
+ hWhen:"Ne zaman yapılır?",hPrep:"Hazırlık",hSteps:"Adım adım",hLoc:"Mekânlar",hTrack:"Takip",checked:(a,b)=>a+"/"+b+" işaretli",
+ hWarn:"Dikkat",hTips:"İpuçları",hRel:"Bağlantılı",pctPre:"%100: ",done:"tamam",pending:"bekliyor",
+ rehide:"Bu kupanın spoilerlarını yeniden gizle",revealAll:"Bu kupanın tüm spoilerlarını aç",
+ prevT:"‹ Önceki kupa",nextT:"Sonraki kupa ›",pnAria:"Kupalar arasında geçiş",stepN:n=>n+". adım: ",
+ roadTitle:"Platin yol haritası",
+ roadLede:"Hikâyeyi oynarken yol üstündekileri topla, hikâyeden sonra %100 listesini bitir, en son eksikleri temizle. Rakamlar PowerPyx'in tahminleri.",
+ rules:"Altın kurallar",risks:"Kaçırma riskleri",steps:"Adım adım",
+ autoDone:"Tamam (kendiliğinden)",markDone:"Tamamlandı olarak işaretle",Done:"Tamam",Pending:"Bekliyor",openList:"Listeyi aç",
+ hp:(d,t)=>"%100 listesi "+d+"/"+t,platYours:"Platin senin, Leonida Legend!",earnedLab:"kupa kazandın",
+ spOn:"Spoilerlar açık",spOff:"Spoilerlar gizli"},
+en:{code:"en",locale:"en-US",other:"tr",otherCode:"TR",switchTo:"Türkçeye geç",
+ title:"GTA VI Platinum Guide",appTitle:"GTA VI platinum guide",appSub:"PS5, 55 trophies, spoiler-safe",
+ settingsAria:"Settings and save status",heroTitle:"Leonida sunset: the sun rises out of the sea as you earn trophies",
+ where:"Where are you in the story?",chDone:"Done",
+ whereHint:"Spoilers from chapters you've finished open automatically. Tap a black bar to reveal one at a time.",
+ tabsAria:"Views",tabRoad:"Roadmap",tabTrophies:"Trophies",tabPct:"100% list",trophyGuide:"Trophy guide",
+ searchPh:"Search: name, mission, character…",searchAria:"Search trophies",
+ pctTitle:"100% completion list",
+ pctLede:"The 35 in-game items for the A Long Road trophy. The list appears in-game under Progress &gt; Stats &gt; 100% Completion once the story ends, but everything you do during the story counts. No item can be missed.",
+ pctDone:"items done",
+ pctFine:"Counters shared with trophies (stunts, races, WAiNK, meditation, cards, challenges, vaults, marked bills, shooting range) update in both places.",
+ settings:"Settings",close:"Close",saveH:"Saving",spoilersH:"Spoilers",
+ spoilersP:"The “Spoilers hidden” button shows or hides all story spoilers, mission names and hidden trophy names at once. Spoilers for trophies you've earned open automatically.",
+ resetH:"Reset progress",resetP:"Deletes earned trophies, counters, checkmarks and your current chapter.",resetBtn:"Reset progress",
+ resetAsk:"<b>Are you sure?</b> This can't be undone.",resetYes:"Yes, reset",resetNo:"Cancel",sourcesH:"Sources",
+ src:["PowerPyx: trophy guide and roadmap","PowerPyx: 100% checklist","PowerPyx: Strangers & Freaks","PowerPyx: meditation spots","GTABase: trophy and achievement list","AlcastHQ: trophy list","Bloxodes: missable missions","TheClick: Top Fun drone locations"],
+ sheetFine:"This guide is based on these community guides as of November 30, 2026. Some hidden trophy conditions may change with patches; when in doubt, go by the in-game trophy list. Not an official Rockstar Games product.",
+ sync:{local:"Your progress is saved only in this browser.",cloud:"Your progress is saved to your Claude account and shows up on your other devices too.",saving:"Saving…",slow:"Can't reach your account right now; changes are kept on this device.",error:"The last change couldn't be saved to your account; it will be retried with your next change."},
+ GR:{P:"Platinum",G:"Gold",S:"Silver",B:"Bronze"},
+ CAT:{hik:"Story",yan:"Side mission",akt:"Activity",kes:"Exploration",suc:"Robbery",gen:"Money & general"},
+ who:{"Lucia (yalnız)":"Lucia (solo)"},medal:g=>g+" trophy",chAny:"Anytime",chPost:"Post-story",
+ hiddenTrophy:"Hidden trophy",openHidden:"Open the hidden trophy's page",
+ pillM:n=>"Ch"+n+" mission",pillS:n=>"Ch"+n+" spoiler",pillX:"Surprise",reveal:l=>"Reveal spoiler: "+l,
+ counter:"Counter",total:v=>v+" total",dec:(l,s)=>l+": minus "+s,inc:(l,s)=>l+": plus "+s,
+ caution:"Caution",nameSp:"Spoiler name",platAuto:"Unlocks automatically once the other 54 are checked off",
+ unmark:"Unmark as earned",mark:"Mark as earned",
+ fStatus:"Status",fTrophy:"Trophy",fType:"Type",fAll:"All",fLeft:"Remaining",fNow:"Doable now",fDone:"Earned",fHidden:"Hidden on PSN",
+ ahead:"You haven't reached this chapter yet; mission names and story trophies are hidden.",youHere:"You are here",
+ empty:"No trophies match this search or filter.",showing:n=>"Showing "+n+(n===1?" trophy":" trophies"),clearF:"Clear filters",
+ psnHidden:"Hidden trophy on PSN",earned:"Earned",platWait:"Unlocks automatically after the other 54",
+ earnedUndo:"Earned (tap to undo)",markBig:"Mark as earned",
+ back:"Trophies",pos:(i,n)=>"Trophy "+i+"/"+n,sibs:c=>c+" trophies",od:"In-game description",odSp:"In-game description is a spoiler",
+ storyWhen:c=>c+" main story; unlocks as you play the missions.",
+ hWhen:"When to do it",hPrep:"Preparation",hSteps:"Step by step",hLoc:"Locations",hTrack:"Tracking",checked:(a,b)=>a+"/"+b+" checked",
+ hWarn:"Caution",hTips:"Tips",hRel:"Related",pctPre:"100%: ",done:"done",pending:"pending",
+ rehide:"Hide this trophy's spoilers again",revealAll:"Reveal all spoilers for this trophy",
+ prevT:"‹ Previous trophy",nextT:"Next trophy ›",pnAria:"Trophy navigation",stepN:n=>"Step "+n+": ",
+ roadTitle:"Platinum roadmap",
+ roadLede:"Pick up what's on the way while you play the story, finish the 100% list after the story, then clean up whatever is left. Figures are PowerPyx's estimates.",
+ rules:"Golden rules",risks:"Missable risks",steps:"Step by step",
+ autoDone:"Done (automatic)",markDone:"Mark as complete",Done:"Done",Pending:"Pending",openList:"Open the list",
+ hp:(d,t)=>"100% list "+d+"/"+t,platYours:"The platinum is yours, Leonida Legend!",earnedLab:"trophies earned",
+ spOn:"Spoilers shown",spOff:"Spoilers hidden"}
+};
+let LANG="tr",L=L10N.tr;
+
+/* Kupalar. ch: 0 = chapter'dan bağımsız, 1–5 = chapter, 6 = hikâye sonrası.
+   h: PSN'de gizli, ns: adı spoiler, ds: oyundaki açıklaması spoiler, sc: chapter geçilince açılır (9 = yalnızca dokununca).
+   Metindeki {m3|…} Ch3 görev adı, {s1|…} Ch1 hikâye spoiler'ı, {x|…} sürpriz, {t|id} kupa bağlantısı.
+   Adı spoiler olan kupaların kimlikleri adres çubuğunda bir şey ele vermesin diye nötr. */
+const T=[
+{id:"stunts",n:"Cunning Stunts",g:"S",ch:0,c:"akt",d:"Complete 250 Stunts.",tr:"250 stunt tamamla.",
+ when:"Serbest dolaşım açıldığı andan itibaren; çoğunu hikâye sonrasında toplu yapmak verimli.",
+ prep:["Küçük bir uçak ya da helikopter (köprü altı uçuşları ve knife flight'lar için)","Paraşüt (BASE jump'lar için)","Rampa atlayışları için hızlı bir araç ya da motor"],
+ st:["Haritada 397 stunt var: 130 rampa atlayışı, 202 köprü altı uçuşu, 40 knife flight (uçağı yan yatırıp dar aralıktan geçmek) ve 25 BASE jump. Kupa için herhangi 250'si yeterli.",
+ "İşe köprü altı uçuşlarıyla başla: en hızlı ve en kolay tür bu. Küçük bir uçakla köprüleri bölge bölge sırayla dolaş.",
+ "Rampa atlayışlarını yolda karşılaştıkça hızlı bir araçla yap.",
+ "Knife flight ve BASE jump'ları haritadaki işaretlerden bul.",
+ "Her stunt bir kez sayılır; stunt işaretlerindeki ek challenge'ları yapman gerekmez.",
+ "Kalanları Progress menüsünden ve haritadan takip et; 250'yi geçince kupa açılır."],
+ tip:["%100 listesi 300 stunt istiyor; 250'de bırakma, 300'e tamamla."],
+ cnt:{k:"stunts",to:250,of:397,lab:"Tamamlanan stunt"},rel:["master","challenges"],p:["stunts"]},
+{id:"master",n:"Master of None",g:"B",ch:0,c:"akt",d:"Try each type of activity once.",tr:"9 aktivite türünün hepsini en az bir kez dene.",
+ when:"Her an; bazı aktiviteler hikâye ilerledikçe haritaya eklenebilir.",
+ st:["Aşağıdaki 9 aktivite türünün her birini en az bir kez yap ve listeden işaretle.",
+ "Balık tutma için Cal'ın görevleri, atış poligonu için Griffin (Vice City) ya da Rodgers Ranch (Kelly County) yeterli.",
+ "Bilardo barlarda, tavernalarda ve kafelerde; basketbol potaları her yerde.",
+ "Yarış maddesinde katılmak yetmez: bir yarış ya da drone yarışı kazanman gerekir.",
+ "Arcade için evdeki TV'deki oyunlardan birini oynaman yeterli.",
+ "Çoğu, diğer kupaları kovalarken kendiliğinden tamamlanır."],
+ cl:{k:"master",it:["Balık tutma","Avcılık","Golf","Atış poligonu","Bilardo","Basketbol","Arcade oyunu","Bir yarış ya da drone yarışı kazanmak","Bir stunt yapmak"]},
+ rel:["baited","shootist","arcade","races","topfun","stunts","fair"],p:["pool","minigolf","hoops"]},
+{id:"shootist",n:"The Shootist",g:"S",ch:0,c:"akt",d:"Earn a gold medal in all Shooting Range challenges.",tr:"Atış poligonlarındaki 42 altın madalyanın hepsini al.",
+ when:"Poligonları bulduğun her an; hikâye sonrasına bırakabilirsin.",
+ prep:["Her poligonda $5'lık Waiver Pass","Kendi silahın gerekmez; kiralık silahlar altın için yeterli"],
+ st:["Oyunda 2 atış poligonu var: Griffin Shooting Range (kuzeybatı Vice City) ve Rodgers Ranch (Port Gellhorn'un kuzeydoğusu, Kelly County).",
+ "Her poligonda dükkândaki görevliyle konuş ve $5'lık Waiver Pass (feragatname) satın al; challenge'lar haritaya işaretlenir.",
+ "Griffin'de 6 challenge ve 18 altın, Rodgers Ranch'te 6 challenge ve 24 altın var; toplam 42 altının hepsi gerekiyor, sadece bitirmek yetmez.",
+ "Kiralık silahlar altın için yeterli; kendi silahını getirmen gerekmez.",
+ "Takıldığın challenge'ı sonraya bırak. Bitirdiğin ya da yarıda bıraktığın her challenge Focus statını kalıcı olarak artırıyor; Focus yükseldikçe isabet kolaylaşıyor."],
+ tip:["Rodgers Ranch, Focus yükseltmek için en iyi yer.","Madalyalar mermi hilelerinin kilidini açar (25 bronz, 25 gümüş, 25 altın). Hile girersen o oturumda kupa kazanılmaz."],
+ cnt:{k:"shoot",to:42,of:42,lab:"Altın madalya"},rel:["gunslinger","master"],p:["shoot"]},
+{id:"topfun",n:"Top Fun",g:"B",ch:0,c:"akt",d:"Win a Top Fun Drone Race at every location.",tr:"14 Top Fun mekânının her birinde bir drone yarışı kazan.",
+ when:"Hikâye boyunca ya da sonrasında.",
+ prep:["Dalton Island için tekne ya da hava aracı"],
+ st:["Leonida'da 14 Top Fun drone mekânı var, her birinde 3 parkur (toplam 42). Mekânlar aşağıdaki listede.",
+ "Bir mekâna yaklaşık 100 m yaklaşınca mavi aktivite ikonu çıkar; ilk zamana karşı yarışı başlat.",
+ "Kupa için her mekânda bir yarış kazanman yeterli; kazandığın mekânı listeden işaretle.",
+ "%100 için 42 parkurun hepsi gerekiyor: ilk iki parkurda par süresini geçince üçüncüsü açılır, onu bitirmek yeterli. Madem %100'e lazım, her mekânı tek seferde 3/3 kapat.",
+ "Dalton Island'a yol yok; tekne ya da hava aracıyla git."],
+ tip:["Düzlüklerde tam gaz git, keskin dönüşlerden önce yavaşla: engele çarpmak yavaşlamaktan çok daha fazla zaman kaybettirir.","Bir sonraki kapıya şimdiden bak; aynı engele takılıyorsan o dönüşü daha geniş al.","Keşfettiğin mekânlar: Map > Activities > Top Fun Drones. İlerleme: Progress > Activities > Top Fun Drones."],
+ cl:{k:"topfun",sync:"droneLoc",it:[
+ {t:"Hamlet",d:"Deep Roots, Power Station South, Power Station North"},
+ {t:"Watson Bay",d:"Leonida RC Raceway, Watson Bay, Marshland Animal Park"},
+ {t:"Capri",d:"Capri Train Station, Ravella Drive, Capri Lake"},
+ {t:"Buckskin Swamp",d:"Kowaachobee Village, Swampy Sal's Safari Park, Camp Moonflower"},
+ {t:"Balsero",d:"Navitrak, Apollo Aggregates, Tisha-Wocka Flea Market"},
+ {t:"Downtown",d:"Future Leonida Art Museum, Shoreline Market, Wildland Zoo"},
+ {t:"Dalton Island",d:"Avarice Petroleum, The Jamaica, Ivory Towers (yalnızca tekne ya da hava aracıyla)"},
+ {t:"Vice Beach",d:"Leaf Links, Vice Regal Hotel, St. Vitus Medical Center"},
+ {t:"Waning Sands",d:"Hot Skidz, Thundergolf, Evergreen Mall"},
+ {t:"Ambrosia",d:"Captain O'Malley Marina, Allied Crystal, Waste Transfer Services"},
+ {t:"Port Gellhorn",d:"Manifest Canyon, Red Apple Orchard, Port Gellhorn"},
+ {t:"Draper Island",d:"Draper Island Terminal, Draper Refinery East, Draper Refinery West"},
+ {t:"Moreau Sawmill",d:"Abandoned Mining Pit, Adler Creek, Macalister Gold Mine"},
+ {t:"Millport",d:"Millport, Rushwood Logging, Tallaloko Lakeside Resort"}]},
+ rel:["master"],p:["droneTT"]},
+{id:"races",n:"Earn Cash, Not Kudos",g:"B",ch:0,c:"akt",d:"Win 20 different races.",tr:"20 farklı yarış kazan.",
+ when:"Mekânlar göründükçe; bir kısmı Chapter 2 ve 3'te açılıyor.",
+ prep:["Giriş ve araç kiralama ücreti için biraz para (kazanınca kâra geçersin)"],
+ st:["Oyunda 40 farklı yarış var; 20 farklısını kazanınca kupa açılır. Aynı yarışı tekrar kazanmak sayılmaz.",
+ "Yarış mekânları yaklaşık 100 m yaklaşınca mavi ikonla haritada belirir. Bir mekândaki sıradaki yarış, öncekini oynayınca açılır.",
+ "İlerlemeni Map > Activities (dambıl ikonu) > Racing ekranından takip et.",
+ "Gellhorn International Raceway tek başına 11 yarış veriyor ama önce tanıtım yarışını ve 5 yarışlık Keep it PG serisini oynaman gerekiyor.",
+ "Mekânlar ve kaç yarış verdikleri aşağıda."],
+ loc:["Hit 'N Run VC: Salton (3), La Perle (2), Ocean Beach (2), Gloriana Key (2). Vice City, Chapter 3; Yago'nun ilk göreviyle bağlantılı.",
+ "Animal Crackers: Grayson, Redshaw's, Ranchers ve Big Pine (2'şer). Lummox ve Mariana County.",
+ "Gellhorn International Raceway (11). Kelly County, Port Gellhorn'un güneyi.",
+ "Boone Speedway, eleme yarışları (2). Vice Dale County, Hamlet'in güneybatısı.",
+ "Ambrosia Raceway, demolisyon yarışları (2). Kelly County, kuzey Ambrosia.",
+ "Thrillbilly Mud Club: Dirt Track (6) ve Oval (2). Kuzey Kelly County; Chapter 2'de Billy'nin zinciriyle açılır."],
+ tip:["%100 listesi 30 farklı yarış istiyor; 30'a tamamla.","13 ayrı Race Challenge (madalyalı zaman yarışları) bu sayaca girmez; onlar %100'deki ayrı bir madde."],
+ cnt:{k:"races",to:20,of:40,lab:"Kazanılan farklı yarış"},rel:["master","lone","sf"],p:["races","raceGold"]},
+{id:"arcade",n:"Stick Fiddler",g:"B",ch:0,c:"akt",d:"Complete an arcade game.",tr:"Bir arcade oyununu sonuna kadar oyna.",
+ when:"Her an.",
+ st:["Evindeki TV'de 3 video oyunu oynanabiliyor; dördüncüsü Bang For Your Buck, haritadaki arcade salonlarında.",
+ "Herhangi birini seç ve sonuna kadar oyna; oyunun kendi challenge'larını yapman gerekmez."],
+ tip:["%100 için 4 oyunun hepsini bir kez başlatman lazım; başlatıp çıkmak yeterli."],
+ rel:["master"],p:["videogames"]},
+{id:"pma",n:"Positive Mental Attitude",g:"B",ch:0,c:"kes",d:"Meditate at every spot across Leonida.",tr:"10 meditasyon noktasındaki 18 meditasyonun hepsini yap.",
+ who:"Jason + Lucia",when:"Her an; iki karakteri serbestçe değiştirmek Chapter 2'deki {m2|Coffee Break} görevinden sonra mümkün.",
+ st:["Leonida'da 10 meditasyon noktası ve toplam 18 meditasyon var. Noktalar yakınından geçince haritada mor ikonla belirir.",
+ "Sekiz noktada hem Jason hem Lucia ile ayrı ayrı meditasyon yap; ikisi ayrı sayılır. Aşağıdaki listede her karakteri ayrı işaretle.",
+ "Mini oyunda analog çubukları vurgulanan alanların içinde tut.",
+ "Diğer 17 meditasyon bitince Mount Kalaga'nın zirvesindeki Ascent Mountain haritaya eklenir; son meditasyon orada ve tek sefer sayılıyor.",
+ "Chapter 1'deki balkon meditasyonu da 18'den biri. PowerPyx'e göre onu kaçırırsan iki karakteri oynayabildiğinde yerine Learn to Meditate Together çıkıyor ve diğer noktaların açılması için onu yapman gerekiyor."],
+ warn:["Önlem olarak balkon meditasyonunu Chapter 1'de yap: {m1|Down to Earth} görevinden sonraki sabah mutfakta Lucia ile konuş ve onu balkona takip et. Kupa için gerekip gerekmediği rehberler arasında tartışmalı."],
+ tip:["%100 listesi 18'in 15'ini istiyor; kupa ise hepsini.","Meditasyon Focus statını da yükseltiyor."],
+ cl:{k:"pma",sync:"medit",it:[
+ {t:"Jason's House balkonu",d:"Key Lento; yalnızca Chapter 1, {m1|Down to Earth} sonrası. Kaçırdıysan yerine Learn to Meditate Together.",s:["Yapıldı"]},
+ {t:"Smooth Sand",d:"Mariana County: Capri'nin batı kıyısındaki küçük kum adası",s:["Jason","Lucia"]},
+ {t:"Swamp",d:"Kelly County: Buckskin Swamp'ta gözetleme kulesinin yanındaki ahşap iskele",s:["Jason","Lucia"]},
+ {t:"Worn Stone",d:"Kelly County: Camp Moonflower'da Emerald River kıyısı",s:["Jason","Lucia"]},
+ {t:"Red Rocks",d:"Kelly County: Manifest Canyon'da tren rayının otoyolu kestiği yer",s:["Jason","Lucia"]},
+ {t:"Water Wheel",d:"Lummox County: güney Moreau'da nehir kıyısındaki harabe kâğıt fabrikasının su çarkı",s:["Jason","Lucia"]},
+ {t:"Jutting Cliff",d:"Lummox County: Mount Kalaga National Park'ta bir madene bakan kulenin yanı",s:["Jason","Lucia"]},
+ {t:"Waterfall",d:"Lummox County: Tallaloko'nun kuzeybatısında, doğuya akan nehirdeki şelaleye bakan nokta",s:["Jason","Lucia"]},
+ {t:"Seaside",d:"Leonard County: Waning Sands'in doğusundaki plajda kayalık çıkıntı",s:["Jason","Lucia"]},
+ {t:"Ascent Mountain",d:"Lummox County: Mount Kalaga zirvesindeki taş çember; diğer 17'si bitince açılır",s:["Yapıldı"]}]},
+ p:["medit"]},
+{id:"deck",n:"Don't Touch My Deck",g:"S",ch:0,c:"kes",d:"Complete 3 Collectible Card sets.",tr:"3 koleksiyon kartı setini tamamla.",
+ when:"Chapter 1'deki {m1|Gone Fishing} görevinden sonra kartlar toplanabiliyor.",
+ st:["Oyunda 18 set ve toplam 480 kart var. Kartlar binaların içinde ve dışında, sabit noktalarda duruyor; gördüğün her kartı al.",
+ "Kupa için herhangi 3 seti tamamlaman yeterli. Hangi kartın eksik olduğunu Progress > Collections > Collectible Cards ekranından gör.",
+ "Bazı kartların kopyası başka yerlerde de çıkar; kopyalar sete ikinci kez sayılmaz, rehincide satabilirsin."],
+ tip:["%100 listesi 18 setin 15'ini, yani en az 372 kartı istiyor. Oyunun en uzun koleksiyon işi; hikâye boyunca topla."],
+ cnt:{k:"cards",to:3,of:18,lab:"Tamamlanan set"},p:["cards"]},
+{id:"waink",n:"You WAiNKer!",g:"S",ch:0,c:"kes",d:"WAiNK It at 100 locations.",tr:"WAiNK uygulamasıyla 100 farklı noktayı tara.",
+ when:"Oyunun başından itibaren; WAiNK telefonda hazır.",
+ st:["Telefonda WAiNK kamerasını aç: yön tuşu Yukarı'yı basılı tut, R1 ile tara.",
+ "Taranabilecek 108 nokta var: 31 Landmark, 35 Curiosity, 23 heykel, 4 Peewee's billboard ve 15 No Flusher etiketi. Kupa için 100'ü yeterli.",
+ "En verimlisi yaya gezmek; şehirlerdeki landmark ve heykellerle başla.",
+ "Aynı kamerayla araçları, posterleri ve dergileri de tarayabilirsin; gezerken hepsini birlikte yap."],
+ tip:["%100 listesi de 100/108 istiyor; ikisi birlikte biter."],
+ cnt:{k:"wainkLoc",to:100,of:108,lab:"Taranan nokta"},rel:["whip"],p:["wainkLoc"]},
+{id:"whip",n:"Whip It Good",g:"B",ch:0,c:"kes",d:"Discover 100 vehicles.",tr:"100 farklı araç keşfet.",
+ when:"Oyunun başından itibaren.",
+ st:["Trafikteki bir aracı WAiNK ile taramak keşif sayılıyor; sürmen gerekmez.",
+ "Kalabalık bir ana yolun kenarında durup geçen araçları tek tek tara.",
+ "İlerlemeyi Touchpad > Progress > Vehicles ekranından izle."],
+ tip:["%100 listesi 277 temel modelin 200'ünü istiyor (özel standout araçlar sayılmaz; tekne ve uçaklar sayılır). Bu kupa o yolda kendiliğinden gelir."],
+ cnt:{k:"veh",to:100,lab:"Keşfedilen araç"},rel:["waink","supply"],p:["vehBase"]},
+{id:"goodtime",n:"The Goodtime State",g:"B",ch:0,c:"kes",d:"Explore all of Leonida.",tr:"Haritanın tamamını keşfet, sisi kaldır.",
+ when:"Her an; en rahatı bir uçak bulunca.",
+ prep:["Uçak ya da helikopter"],
+ st:["Haritadaki sis tamamen kalkınca kupa açılır.",
+ "En hızlı yol uçak: haritayı şerit şerit, kenarlardan ortaya doğru tara.",
+ "Bitti sanıyorsan haritayı yakınlaştırıp kıyılarda, adalarda ve köşelerde kalan sisli parçalara bak."]},
+{id:"challenges",n:"One Last Thing",g:"B",ch:0,c:"gen",d:"Complete 50 Challenges.",tr:"80 challenge'ın 50'sini tamamla.",
+ when:"Her an; sona bırak.",
+ st:["Liste Progress > Challenges menüsünde; toplam 80 challenge var.",
+ "Çoğu oynarken kendiliğinden ilerler. Oyunun sonuna doğru listeyi aç, kalanlardan en hızlılarını seç."],
+ tip:["%100 listesi 70/80 istiyor; en zor 10 tanesini atlayabilirsin.","Challenge'lar araç hilelerinin kilidini açar; hile girersen o oturumda kupa kazanılmaz."],
+ cnt:{k:"chal",to:50,of:80,lab:"Tamamlanan challenge"},rel:["longroad"],p:["chal"]},
+{id:"gunslinger",n:"Gunslinger",g:"B",ch:0,c:"akt",d:"Take down 5 enemies in a single use of Combat Focus.",tr:"Tek bir Combat Focus kullanımında 5 düşman indir.",
+ when:"Her an; en kolayı çete operasyonlarında.",
+ prep:["Pompalı tüfek","Adrenaline"],
+ st:["Kalabalık bir düşman grubu bul; en iyisi bir çete operasyonu. Örneğin Ambrosia'daki Irons Building Supply'da çatıda toplanan motorcular.",
+ "Yakın mesafeye gir, nişan alırken L3 + R3 ile Combat Focus'u aç.",
+ "Süreyi uzatmak için L1'i basılı tutup Üçgen'e bas (Adrenaline).",
+ "Focus bitmeden 5 düşmanı indir. Çete üyeleri sayılıyor; polis, asker ve siviller sayılmıyor."],
+ tip:["Focus seviyesini yükseltmek için poligon, golf, bilardo, balık tutma ve kafadan vuruşlar işe yarıyor."],
+ rel:["pest","shootist"]},
+{id:"pest",n:"Pest Control",g:"B",ch:0,c:"suc",d:"Rob an Illegal Operation belonging to each gang.",tr:"9 grubun her birinden bir yasa dışı operasyon soy.",
+ when:"Her an; operasyonlar haritada sarı ikonla görünür.",
+ st:["Leonida'da 9 grup ve toplam 39 yasa dışı operasyon var. Harita filtresinde Robberies > Illegal Operations altında listelenirler.",
+ "İkonun üstüne gelince kaç key valuable olduğunu görürsün: genelde özel silahlar, lüks saatler ve nakit dolu bir kasa.",
+ "Her gruptan bir operasyona gir, key valuable'ları al ve kaç; soyduğun grubu aşağıdan işaretle.",
+ "Hangi grubun eksik kaldığını oyunda Progress > Gangs ekranından da görebilirsin."],
+ tip:["%100 için 39 operasyonun hepsinde tüm key valuable'ları alman gerekiyor. Biten operasyon bir süre gri kalır, sonra yeniden açılır; kaçırdığın eşyayı o zaman alırsın.","Çıkan uyuşturucuyu bir Fence'e sat: %100'deki Narcotics Fenced ($100.000) maddesine sayılır.","Chapter 1'de soyduğun operasyonlar da sayılır; yalnız {s1|Chapter 1'in sonunda cebindeki nakit hikâye gereği gidiyor}, para için operasyon kasmayı sonraya bırak."],
+ cl:{k:"pest",sync:"gangs",it:[
+ {t:"Kingfishers",d:"Fishing Shacks, Sunrise RV Park, Manatee Motel"},
+ {t:"Kolts & Associates",d:"Kingpin Bowling, June Warehouse, La Cascara Motel, Brooks Boatworks, Stash House"},
+ {t:"M7",d:"M7 Compound, Weed Grow"},
+ {t:"La Polilla Negra",d:"Palmer Fishing Warehouse, Watson Bay Safehouse"},
+ {t:"Final Chapter",d:"Farm Fix Meth Lab, Biker Hideout, Hog Stars Garage, Irons Building Supply"},
+ {t:"San4San",d:"La Perle Trap House, Illegal Sneaker Trade, JanJak's Garage, Parlor Apartments ve bir stüdyo"},
+ {t:"PTT Youngin$",d:"Southside Trap House, Kamar Devon Community Center (Ultimate Edition'daki Illegal Goods Store gerekmez)"},
+ {t:"The Guardia Brothers",d:"Saber Shipping Yard, Casa Guardia, Saber Shipping Facility"},
+ {t:"Other Criminals",d:"13 operasyon; örneğin Ocean Beach Lab, Walker Farm, Gas Station Meth Front"}]},
+ rel:["bowling","gunslinger"],p:["gangOps","narc"]},
+{id:"treat",n:"Treat Yo Self",g:"B",ch:0,c:"gen",d:"Spend $100,000 across all shops.",tr:"Mağazalarda toplam $100.000 harca.",
+ when:"Her an; harcama birikir.",
+ st:["Toplam harcama birikir; tek seferde harcaman gerekmez.",
+ "Sayılan dükkânlar: modifiye atölyeleri, Pay 'n' Spray, Ammu-Nation, giyim, ayakkabı, kuaför ve güzellik salonları, dövmeciler, elektronik mağazaları.",
+ "En pahalı kalemler silahlar, araç modifiyeleri ve dövmeler; büyük harcamaları bunlarla yap."],
+ tip:["{s1|Chapter 1'in sonunda cebindeki nakit hikâye gereği gidiyor.} O yüzden Chapter 1'deki paranı biriktirme; dükkânlarda harcamak en azından bu sayacı ilerletir.","Büyük alışverişi Chapter 4'teki banka kasası soygunlarından sonra yap."],
+ cnt:{k:"spent",to:100000,step:5000,m:1,lab:"Toplam harcama"},rel:["boxes","vaults"]},
+{id:"actions",n:"Actions Speak Louder",g:"B",ch:0,c:"gen",h:1,d:"Choices made (for better or worse).",tr:"Criminal Profile'ını etkileyen 500 eylem yap.",
+ when:"Her an; oynarken birikir.",
+ st:["Suç profilini (Criminal Profile) değiştiren her hareket sayılır; çoğu oynarken kendiliğinden birikir.",
+ "Takip etmek için ayarlardan HUD'daki Criminal Profile bildirimlerini aç.",
+ "Hikâye sonunda eksik kalırsa en hızlı yol araçla yayalara ya da polislere çarpmak."],
+ warn:["Profil Psycho ya da Irredeemable seviyesine çıkarsa polis görür görmez ateş açıyor; Irredeemable o karakter için kalıcı. Kupaya engel değil ama oyunu zorlaştırır, bu yüzden önce manuel kayıt al."],
+ cnt:{k:"crim",to:500,step:10,lab:"Eylem"}},
+{id:"tenpin",n:"Ten Pin",g:"B",ch:0,c:"akt",h:1,d:"Bowl 'em over with a melee drive-by.",tr:"İki tekerlekliden tekmeyle 60 saniyede 10 yaya devir.",
+ when:"Her an.",
+ st:["Herhangi bir motora ya da bisiklete bin.",
+ "Kalabalık bir yere git: Vice City merkezi ya da Ocean Beach.",
+ "60 saniye içinde Kare ile 10 yayayı tekmeleyip düşür.",
+ "Polis peşine düşerse aramayı kaybet ve yeniden dene."]},
+{id:"catchme",n:"Catch Me If You Can",g:"B",ch:0,c:"suc",h:1,d:"Make an unscheduled departure at VCIA.",tr:"VCIA'da kapıdaki bir yolcu uçağını çalıp havalan.",
+ when:"Her an.",
+ st:["Vice City Uluslararası Havalimanı'na (VCIA) git. Yolcu köprüsüne bağlı bir uçak seç; pistteki uçaklar sayılmıyor.",
+ "En kolayı E3/E4 kalkış kapıları: yolcu köprüsünün yanındaki merdivenden çık ve kokpite gir.",
+ "Uçağı geri geri piste çıkar ve kalkış yap.",
+ "Havalimanından yaklaşık 1 km uzaklaşınca kupa açılır."]},
+{id:"tank",n:"Challenging Tank",g:"B",ch:0,c:"suc",h:1,d:"Kinda hot in these Rhinos.",tr:"Askerî üsten bir tank çal ve onunla düşman yok et.",
+ when:"Her an.",
+ prep:["Zırh ve can takviyesi"],
+ st:["Mariana County'nin güneybatısındaki Mile Zero Air Station'a git; tanklar üssün güney kısmında.",
+ "Kapıdan dalabilir ya da güneydoğu girişinin yanındaki stunt rampasından atlayıp içeri girebilirsin.",
+ "Tanka bin ve kupa açılana kadar düşmanları vur.",
+ "Üsse girer girmez yüksek aranma seviyesi gelir; işin bitince üsten uzaklaş."]},
+{id:"beginning",n:"In The Beginning…",g:"B",ch:0,c:"kes",h:1,d:"Enjoy a cocktail with a view on Ocean Beach.",tr:"Ocean Beach'te manzaralı bir kokteyl iç.",
+ when:"Ocean Beach'e gidebildiğin her an.",
+ st:["Ocean Beach'teki Ocean View Rooftop Bar'a çık.",
+ "Barmenden bir Apple Martini al.",
+ "İçkiyi barın yanında ayakta dururken iç; kupa açılır."]},
+{id:"truth",n:"The Truth Is Out There",g:"B",ch:0,c:"kes",h:1,d:"What the hell just happened?",tr:"Leonida'nın gizli bir sürprizini bul.",
+ when:"Her an; gece ve yalnızken.",
+ prep:["Gece saat 02:00'den sonrası","Yanında partner olmayacak"],
+ st:["Partnerin yanında olmadan, gece saat 02:00'den sonra Kelly County'deki Starlet Motel'in kuzeybatısındaki yola git.",
+ "Yolda flaşörleri yanıp sönen bir araba varsa yanından ormana giden patikayı takip et.",
+ "Patikanın sonunda {x|bir UFO ve uzaylılarca kaçırılmış bir kadın} seni bekliyor: {x|kadınla konuş, yardım etmeyi kabul et ve onu arabasına geri götür}.",
+ "Olay her gece çıkmayabilir; araba yoksa uzaklaş ve sonra tekrar gel."]},
+
+{id:"paradise",n:"Just Like Paradise",g:"B",ch:1,c:"hik",h:1,ds:1,sc:1,d:"Complete Gone Fishing.",tr:"Chapter 1'in ilk ana görevini tamamla.",
+ st:["Prolog bitince Jason ile oynamaya başlarsın; Chapter 1'in ilk ana görevi {m1|Gone Fishing} bitince kupa otomatik açılır.","Kaçırılamaz."],rel:["ch1"]},
+{id:"baited",n:"Baited My Tackle",g:"B",ch:1,c:"yan",d:"Beat Cal in a fishing challenge.",tr:"Cal'ı balık tutma yarışmasında yen.",
+ when:"Chapter 1, {m1|Feng Shui} görevinden sonra.",
+ st:["Görevden sonra Cal sana mesaj atar ve Key Lento'nun batısında bir balık tutma noktası işaretler.",
+ "İşarete git ve Cal'ın balık görevini başlat.",
+ "Yarışmada Cal'dan daha iyi bir av çıkar; kupa açılır."],
+ tip:["Cal'ın balık görevleri %100 listesindeki opsiyonel görev sayısına da eklenir.","Balık tutma Master of None'daki aktivitelerden biri."],
+ rel:["master"],p:["optional"]},
+{id:"ch1",n:"Paradise Lost",g:"B",ch:1,c:"hik",h:1,ns:1,sc:1,d:"Complete Chapter 1.",tr:"Chapter 1'i tamamla.",
+ st:["Chapter 1'in tüm ana görevlerini bitir.","Kupa, Chapter 2'nin ilk görevi ({m2|What's in the Bag?}) bitince açılır.","Kaçırılamaz."],
+ warn:["Chapter 1'i bitirmeden önce: balkon meditasyonunu yap (Positive Mental Attitude için önlem) ve saklamak istediğin parayı Family Savings'e yatır. Shirley'nin iki yan görevi de Chapter 1'e özel ama hiçbir kupa ya da %100 için gerekmiyor; {m1|Tourist Trap} başlayınca kapanıyorlar."],
+ rel:["paradise","pma"]},
+
+{id:"trust",n:"Trust",g:"B",ch:2,c:"hik",h:1,ds:1,sc:2,d:"Complete Breakfast Run.",tr:"Chapter 2'deki bir ana hikâye görevini tamamla.",
+ st:["Chapter 2'deki {m2|Breakfast Run} ana görevini bitirince otomatik açılır.","Kaçırılamaz."]},
+{id:"hot",n:"Hot Together",g:"B",ch:2,c:"suc",d:"Lose a 4 star Wanted Level with your partner and escape the heat.",tr:"Partnerinle birlikte 4 yıldızlık aranmayı kaybet.",
+ who:"Jason + Lucia",when:"Chapter 2, {m2|Coffee Break} görevinden sonra.",
+ prep:["Partnerin yanında (çağırmak için yön tuşu Sağ + Üçgen)","Kaçış için hızlı bir araç"],
+ st:["Partnerini yanına çağır.",
+ "Partnerin yanındayken 4 yıldız aranma seviyesine çık.",
+ "Kırmızı arama bölgesinden birlikte çık ve aramayı tamamen kaybet; kupa bölgeden çıkınca açılır.",
+ "En kolay kaçış noktası: Kelly County'de, Ambrosia'nın kuzeyindeki tren tüneli."],
+ tip:["Chapter 4'teki büyük banka kasası soygunları sırasında genelde kendiliğinden gelir.","Yıldızlar erken düşerse sorun değil: kaydı yükleyip tekrar dene."],
+ rel:["retail","vaults"]},
+{id:"retail",n:"Retail Therapy",g:"B",ch:2,c:"suc",d:"Rob 3 shops back-to-back with your partner without losing your Wanted Level.",tr:"Partnerinle aranma seviyesini kaybetmeden 3 dükkânı arka arkaya soy.",
+ who:"Jason + Lucia",when:"Chapter 2, {m2|Coffee Break} sonrası mümkün; en kolay yöntem Chapter 3'te açılır.",
+ prep:["Zırh","Yapışkan bombalar","Zombix ya da Adrenaline"],
+ st:["En kolayı kuzey Vice City'deki 3 kuyumcu; Chapter 3'teki {m3|Yasmani's Jewelry Jobs} görevinden sonra açılırlar.",
+ "Partnerinle ilk dükkânı soy; arka odadaki kasayı yapışkan bombayla patlat.",
+ "Yanıp sönen aranma seviyesi düşmeden hemen sıradaki dükkâna geç ve üçünü arka arkaya bitir.",
+ "Kupa üçüncü dükkândan çıktıktan yaklaşık 30 saniye sonra açılır; açılmazsa dördüncü bir dükkân soy."],
+ tip:["Başarısız deneme kalıcı değil; aranma seviyesi erken düşerse kaydı yükleyip tekrar dene."],
+ rel:["hot","sneak"],p:["smash"]},
+{id:"personal",n:"Personal Best",g:"B",ch:2,c:"akt",h:1,d:"A partnership with mass appeal.",tr:"Jason ve Lucia'nın güç (Strength) statını fulle.",
+ who:"Jason + Lucia",when:"Chapter 2, {m2|Coffee Break} görevinden sonra.",
+ st:["Durumu Touchpad > Jason & Lucia ekranından kontrol et.",
+ "Spor salonlarını Harita > Activities filtresiyle bul.",
+ "İkisi birlikteyken çalış: biri antrenman yaparken diğeri de otomatik çalışır.",
+ "İki karakterin Strength barı da dolunca kupa açılır.",
+ "Hikâye bittikten sonra evde de antrenman yapılabiliyor."]},
+{id:"fair",n:"Fair Game",g:"B",ch:2,c:"yan",h:1,d:"Hunt a unique animal for Bret.",tr:"Bret için benzersiz bir hayvan avla.",
+ who:"Jason",when:"Chapter 2, {m2|Coffee Break} görevinden sonra Bret, Jason'a mesaj atar.",
+ prep:["Jason ile oyna","Dürbün (hayvanları incelemek için)"],
+ st:["Mesaj gelince Lummox County'deki işarete git, Veteran Hunted görevini başlat ve Bret'in kamyonetine bin. Mesaj gelmediyse hikâyede ilerle.",
+ "Bret sana iz sürmeyi öğretir: hayvanı önce incele, sonra istenen atışı yap, leşi al ve Bret'in işleme alanına götür.",
+ "Ardından Bret'in 15 Target Deck'i (av listesi) açılır; son üç deste benzersiz hayvanlar içerir.",
+ "Benzersiz bir hayvanı tek temiz kafadan atışla avla (yavaş çekim için L3 + R3) ve leşi Bret'e teslim et; kupa açılır.",
+ "Kısa yol: Bret dokuz benzersiz hayvan için ipucu gönderiyor. Birini avlayıp Bret'i ararsan leşi gelip alıyor ve kupa erkenden gelebilir."],
+ tip:["Ödülün Killtelligence SM-69 tüfeği; Ammu-Nation silah dolaplarından alınır.","%100 listesi Bret'in 15 destesinin hepsini istiyor."],
+ cnt:{k:"decks",to:15,of:15,lab:"Target Deck (%100 için)"},rel:["master"],p:["decks"]},
+{id:"lone",n:"The Lone Rider",g:"B",ch:2,c:"yan",h:1,d:"Complete the final mission for Billy.",tr:"Billy'nin görev zincirini bitir.",
+ when:"Chapter 2, {m2|Coffee Break} görevinden sonra.",
+ st:["Kuzey Kelly County'deki Thrillbillies Mud Club'a git; Billy'nin zinciri orada başlar.",
+ "Zincirde 5 görev var. Biri bitince sıradaki için Billy telefonla ulaşır; bu biraz zaman alabilir, beklerken hikâyede ilerle.",
+ "Üçüncü görev yalnızca tek başına, partner yanında yokken yapılabiliyor.",
+ "Beşinci ve son görev bitince kupa açılır.",
+ "Billy, Strangers & Freaks kupasına sayılmıyor."],
+ tip:["Bu zincir Mud Club'daki 8 yarışı da açar; Earn Cash, Not Kudos için faydalı."],
+ cl:{k:"lone",it:["Check Out the Mud Club","{x|Twist Wrist, Smash, Grab}","{x|Mall Rats}","{x|The Impaler}","{x|Hometown Heroes}"]},
+ rel:["races"]},
+{id:"bowling",n:"Let's Go Bowling",g:"B",ch:2,c:"suc",h:1,d:"Follow-through at the Kolt & Associates' bowling alley.",tr:"Port Gellhorn'daki bowling salonu operasyonunu soy.",
+ when:"Chapter 2, {m2|Hit Kingpin Bowling} görevi operasyonu haritaya işaretler.",
+ prep:["Kasa için yapışkan bomba (şifreyi bilmiyorsan)"],
+ st:["Port Gellhorn'daki Kingpin Bowling çete operasyonuna git.",
+ "Güneydoğu ofisindeki lüks saati al.",
+ "Kuzeydoğu masasındaki Gutterball Moreland 850 pompalı tüfeği al.",
+ "Kuzeydoğu koridorundaki kasayı aç: şifre 0300 (ya da yapışkan bombayla patlat).",
+ "Polisten kaçıp aramayı kaybedince kupa açılır. Bir şey kaçırırsan sonra gelip kalanları alabilirsin."],
+ rel:["pest"]},
+{id:"boxes",n:"Little Boxes",g:"B",ch:2,c:"gen",d:"Purchase all garage properties.",tr:"Satın alınabilen 8 garajın hepsini al.",
+ when:"Chapter 2, {m2|Daily Driver} görevinden kısa süre sonra.",
+ prep:["Yaklaşık $160.000"],
+ st:["Görevden kısa süre sonra telefonuna Vice City Real Estate uygulaması yüklenir.",
+ "Uygulamayı aç, garajı seç ve listelenen fiyatı öde. Fiyatlar $4.000 ile $40.000 arasında, hepsi toplam yaklaşık $160.000.",
+ "Hikâyede bedava verilen ve sürüm ödülü olan garajlar sayılmıyor; yalnızca satın alınan 8 garaj sayılıyor.",
+ "Aldıklarını aşağıdan işaretle; 8'i tamamlanınca kupa açılır."],
+ tip:["Her garaj kayıtlı bir araç için bir park yeri ekler; On the Spot için de lazım.","Parayı Chapter 4'teki kasa soygunlarıyla çok daha hızlı toplarsın."],
+ cl:{k:"boxes",sync:"garages",it:["Mitchel Auto Center (Kelly County; en ucuzu, $4.000)","Persistence Road Garage (batı Bellville, Leonard County)","7th Avenue Garage (Vice-Dale County, VCIA'nın doğusu)","Store N' Bolt","Wyatt Motors (Ambrosia)","Vela Rota Drive Garage (Capri)","Bonita Court Garage (Vice City)","Atlantic Court Garage (Ocean Beach; en pahalısı, $40.000)"]},
+ rel:["spot","treat"]},
+{id:"spot",n:"On the Spot",g:"B",ch:2,c:"gen",d:"Register 10 vehicles to the Scooter Bros app.",tr:"Scooter Bros uygulamasına 10 araç kaydet.",
+ when:"Chapter 2'de Moses'la tanıştığın görevden sonra Scooter Bros uygulaması yüklenir.",
+ prep:["Boş park yeri (garaj)","Ucuz çalıntı araçlar ya da motorlar"],
+ st:["Bir araç çal ve Port Gellhorn'daki Moses'un garajına götür.",
+ "Garajda önce Respray, sonra Register seç.",
+ "Moses başta yalnızca takip cihazı (tracker) olmayan araçları kabul eder. Chapter 3'ün ilk görevinden sonra Moses mesaj atar: Standard Tracker'lı araçları da herhangi bir Pay 'n' Spray'de ücret karşılığı kaydedebilirsin.",
+ "Kayıtlı araçlar için park yeri gerekir; Little Boxes ile birlikte ilerlet.",
+ "Masrafı düşük tutmak için ucuz araç ve motorları kaydet; 10. kayıtta kupa açılır."],
+ cnt:{k:"reg",to:10,of:10,lab:"Kayıtlı araç"},rel:["boxes"]},
+{id:"ch2",n:"T**s Ass Drug Money",g:"B",ch:2,c:"hik",h:1,ns:1,sc:2,d:"Complete Chapter 2.",tr:"Chapter 2'yi tamamla.",
+ st:["Chapter 2'nin tüm ana görevlerini bitir.","Kupa, Chapter 3'ün ilk görevi ({m3|Welcome to Vice City}) bitince açılır.","Kaçırılamaz."]},
+
+{id:"sneak",n:"Sneakthief",g:"B",ch:3,c:"suc",d:"Rob a jewelry store without being detected.",tr:"Bir kuyumcuyu fark edilmeden soy.",
+ when:"Chapter 3, {m3|Yasmani's Jewelry Jobs} görevinden sonra.",
+ prep:["Snap Gun (görevden gelir)"],
+ st:["Görevden sonra sessizce kilit açan Snap Gun'ı alırsın.",
+ "Bir kuyumcu seç; iyi bir seçenek Vice City'deki Richardson Jewelry & Diamonds.",
+ "Arka kapıyı Snap Gun ile aç ve kimseye görünmeden içeri gir.",
+ "Arka odada kasa şifresinin yazılı olduğu notu bul ve kasayı boşalt.",
+ "Alarmı devre dışı bırak ve güvenlik kayıtlarını yok et.",
+ "Fark edilmeden çık; kupa kısa süre sonra açılır."],
+ rel:["retail"],p:["smash","jewel"]},
+{id:"dime",n:"Dime on the Dollar",g:"B",ch:3,c:"suc",d:"Earn $250,000 laundering Marked Bills through your contacts.",tr:"İşaretli banknotları bozdurarak $250.000 kazan.",
+ when:"Chapter 3, {m3|Credit Check} görevinden sonra.",
+ prep:["Dye Pack Jammer (görevden gelir)"],
+ st:["Dye Pack Jammer sayesinde banka ve Payday Loans soygunlarından işaretli banknot (Marked Bills) çıkar.",
+ "Bu parayı bir Fence'e (çalıntı mal alıcısı) sat; en çok Yasmani öder.",
+ "Toplam birikir; $250.000'ı tek seferde bozdurman gerekmez.",
+ "Tek bir büyük banka kasası $205.000'a kadar getirebiliyor; Chapter 4'teki kasa soygunlarıyla hızla dolar."],
+ tip:["%100 listesindeki Marked Bills Fenced ($250.000) maddesiyle aynı sayaç."],
+ cnt:{k:"bills",to:250000,step:5000,m:1,lab:"Bozdurulan işaretli banknot"},rel:["vaults"],p:["bills"]},
+{id:"lucia-pdl",n:"Bad Luck, I Guess",g:"B",ch:3,c:"suc",h:1,ns:1,ds:1,sc:3,d:"Second time's the charm.",tr:"Chapter 3'te açılan, Lucia'ya özel gizli bir soygun kupası.",
+ who:"Lucia (yalnız)",when:"Chapter 3, {m3|Credit Check} görevinden sonra.",
+ prep:["Lucia ile oyna","Partner yanında olmayacak"],
+ st:["Lucia ile, yanında partner olmadan Vice City Little Cuba'daki Payday Loans şubesine git.",
+ "Veznedarı ve güvenliği etkisiz hale getir.",
+ "Kapıyı kır ve üç kasa çekmecesindeki parayı al.",
+ "Araçla değil, yaya olarak kaç ve yeterince uzaklaş; kupa gecikmeli açılır."],
+ rel:["dime"],p:["payday"]},
+{id:"capital",n:"Capital Offense",g:"B",ch:3,c:"suc",h:1,d:"Smash your way out of a vehicle showroom in classic style.",tr:"Galerideki bir arabayla vitrin camını kırıp dışarı çık.",
+ when:"Chapter 3, {m3|Clonin' Keys, Makin' GS} görevinden sonra.",
+ prep:["Key Cloner (görevden gelir)"],
+ st:["Güney Vice City'deki galeriye git ve mavi Banshee'yi bul; yalnızca bu araç sayılıyor.",
+ "Key Cloner ile aracı çalıştır.",
+ "Doğrudan vitrin camından dışarı sür ve sürmeye devam et; kupa kısa bir gecikmeyle açılır."],
+ rel:["supply"]},
+{id:"supply",n:"Supply & Demand",g:"B",ch:3,c:"yan",h:1,d:"Complete the final mission for Randy.",tr:"Randy'nin görev zincirini bitir.",
+ when:"Chapter 3, {m3|Clonin' Keys, Makin' GS} görevinden sonra.",
+ prep:["Key Cloner (pahalı arabalar için)","WAiNK (aracın listede olup olmadığını görmek için)"],
+ st:["Görev sana Key Cloner'ı ve Randy'nin istek listesini verir; o görevde çaldığın araç listeye zaten sayılır.",
+ "Listedeki spor arabaları bul: Randy bazılarının yerini işaretler ama trafikte ya da binaların önünde park hâlinde de çıkabilirler.",
+ "Bir aracın listede olup olmadığını WAiNK ile tarayarak anlarsın.",
+ "Araçları batı Vice City'deki garajına hasarsız teslim et: kusursuz araç başına $30.000–35.000 ödüyor, hasar fiyatı düşürüyor.",
+ "Zincirin dördüncü görevi bitince kupa açılır."],
+ tip:["Liste sınırlı; teslim ettiğin araç tekrar ödeme getirmez.","Bu teslimatlar %100'deki Vehicles Fenced ($200.000) maddesini de büyük ölçüde doldurur."],
+ cnt:{k:"randy",to:16,of:16,lab:"Teslim edilen araç"},rel:["capital","whip"],p:["vehFenced"]},
+{id:"spin",n:"Spin On This!",g:"B",ch:3,c:"yan",h:1,d:"Complete the final mission for Tyrone.",tr:"Tyrone'un görev zincirini bitir.",
+ who:"Jason",when:"Chapter 3, {m3|Here, Kitty Kitty} görevinden sonra.",
+ st:["Tyrone'un zinciri yalnızca Jason ile açılır.",
+ "Vice City'de işaretlenen sentetik uyuşturucu laboratuvarlarını tek tek yok et.",
+ "Yeterli laboratuvar yok olunca zincirin son görevi tamamlanır ve kupa açılır.",
+ "Tyrone, Strangers & Freaks kupasına sayılmıyor."],
+ p:["optional"]},
+{id:"andy",n:"Road to Rehabilitation",g:"B",ch:3,c:"yan",h:1,ns:1,sc:9,d:"Complete the final mission for Andy.",tr:"Andy'nin görev zincirini bitir.",
+ who:"Lucia",when:"Chapter 3'te Andy arar ve Belville'de bir adres gönderir.",
+ st:["Zincir yalnızca Lucia ile oynanır; Belville'deki adrese git.",
+ "5 görev var, ilki üç parçalı. Biri bitince sıradaki için Andy'nin aramasını bekle.",
+ "Beşinci ve son görev bitince kupa açılır.",
+ "Andy, Strangers & Freaks kupasına sayılmıyor."],
+ cl:{k:"rehab",it:["Climbing the Cellerichain (3 parça)","{x|Pay the Cellerica Fee}","{x|Peach!}","{x|Read the Label}","{x|Puff Puff Pass}"]}},
+{id:"kenton",n:"This Was No Boat Accident",g:"B",ch:3,c:"yan",h:1,ns:1,sc:9,d:"Complete the final mission for Kenton.",tr:"Kenton'ın görev zincirini bitir.",
+ when:"Zincir Chapter 1'de başlar; son görev Chapter 3 ve sonrasında açılır.",
+ prep:["Metal dedektörü (Kenton'ın görevleriyle)"],
+ st:["Kenton seni Chapter 1'de Key Lento çevresindeki batıklardan hazine çıkarmak için tutar; metal dedektörüyle dalış noktalarını ara.",
+ "Kenton bir süre ortadan kaybolur, Chapter 2 ya da 3'te geri döner. Chapter 2'de Jason ile Brian'ı ararsan daha erken dönebilir.",
+ "Zincirin son görevi ({x|Maritime Dispute}) hikâyede Chapter 3'e gelince ya da sonrasında tetiklenir; bitince kupa açılır."],
+ tip:["%100 listesi Kenton'ın 7 setinden 5'ini ve 33 sualtı keşfinin hepsini istiyor; dalışları eksiksiz yap."],
+ p:["kenton","underwater"]},
+{id:"blitz",n:"A Classic Blitz Play",g:"B",ch:3,c:"suc",d:"Rob an Armored Truck and escape.",tr:"Bir zırhlı aracı soy ve kaç.",
+ when:"Chapter 3'ten itibaren; Chapter 4'te kendiliğinden de gelir.",
+ prep:["Yapışkan bomba (Yasmani'nin dükkânı)"],
+ st:["Kolay yol: Chapter 4'teki opsiyonel That's Where The Money Is… görevinden sonra yaptığın büyük kasa soygunları bu kupayı da açar.",
+ "Erken yol: bir bankanın yakınında zırhlı aracın önünü kes.",
+ "Arka kapısına yapışkan bombayı yapıştır, patlat ve parayı al.",
+ "Kırmızı arama alanından çık ya da bir Pay 'n' Spray'e gir; kaçınca kupa açılır."],
+ rel:["vaults"]},
+{id:"bank",n:"Break the Bank",g:"B",ch:3,c:"hik",h:1,ds:1,sc:3,d:"Complete The Cartel Heist.",tr:"Chapter 3'teki bir ana hikâye görevini tamamla.",
+ st:["Chapter 3'teki {m3|The Cartel Heist} görevini bitirince otomatik açılır.","Kaçırılamaz."]},
+{id:"ch3",n:"Vice City, Baby!",g:"B",ch:3,c:"hik",h:1,d:"Complete Chapter 3.",tr:"Chapter 3'ü tamamla.",
+ st:["Chapter 3'ün tüm ana görevlerini bitir.","Kupa, Chapter 4'ün ilk iki görevinden ({m4|Ocean Beach} ve {m4|Another Life}) sonra açılır.","Kaçırılamaz."],
+ warn:["Chapter 3'te Race Against Yago çıkınca hemen yap; süreli bir görev ve Strangers & Freaks'i riske atabilir."],
+ rel:["sf"]},
+
+{id:"vaults",n:"Maximum Withdrawal",g:"S",ch:4,c:"suc",d:"Rob 5 Bank Vaults and escape.",tr:"5 banka kasası soy ve kaç.",
+ who:"Jason + Lucia",when:"Chapter 4, opsiyonel That's Where The Money Is… görevinden sonra.",
+ prep:["Yasmani'ye ödemek için $10.000","Hızlı bir motosiklet","Yanında partner (çantaları taşımak için)"],
+ st:["Önce Yasmani'nin That's Where The Money Is… görevini bitir.",
+ "Yasmani'ye $10.000 öde; güvenlik minibüsleri (security van) için ipucu verir.",
+ "Bir minibüsü bankasına kadar takip et ve kasa açıkken içeri gir.",
+ "Para çantalarını partnerine vermek için yön tuşu Sağ'ı basılı tut.",
+ "Hızlı bir motorla kaç. 5 kasa soyup kaçınca kupa açılır."],
+ tip:["Toplam 8 büyük banka kasası var; %100 için 8'i de gerekiyor. Her biri $205.000'a kadar getiriyor; Little Boxes, Treat Yo Self ve Dime on the Dollar da bununla hızlanır.","Hot Together ve A Classic Blitz Play genelde bu soygunlar sırasında kendiliğinden gelir."],
+ cnt:{k:"vaults",to:5,of:8,lab:"Soyulan kasa"},rel:["blitz","hot","dime","boxes"],p:["vaults"]},
+{id:"sf",n:"Strangers & Freaks",g:"S",ch:4,c:"yan",d:"Complete 8 mission strands for strangers across the state of Leonida.",tr:"8 farklı yan karakterin görev zincirini bitir.",
+ when:"Sayılan zincirler Chapter 1 ile 4 arasında açılır; sonuncusu Chapter 4'te.",
+ st:["Her yan karakter sayılmıyor. PowerPyx'e göre sayılan 8 zincir aşağıdaki listede; hepsini bitir.",
+ "Yan görevlerin çoğu telefonla gelir: bir görevi bitirince sıradaki için karakterin aramasını beklemen gerekebilir, bu birkaç oyun günü sürebilir. Beklerken hikâyede ilerle.",
+ "Süreli ya da kaçırılabilir olarak işaretlenmeyen zincirler hikâye bittikten sonra da açık kalır.",
+ "Oyunda bu kupa için sayaç yok: bir zincirin son görevinden önce ve sonra PS5'teki kupa ilerleme yüzdesine bakarak kontrol et.",
+ "Sayılmayanlar: Andy, Billy, Tyrone, Moses, Yasmani, Shirley, Cal, Eddie ve Shayna."],
+ warn:["Race Against Yago (Chapter 3) süreli ve kaçırılabilir. Atlarsan Yago'nun sonraki görevleri kilitlenebilir ve bu kupa riske girer. Pembe, kum saatli Limited Time görevi çıkınca hemen yap; buluşmada Freeway Run yarışını seç."],
+ cl:{k:"sf",it:[
+ {t:"Kirk",d:"Chapter 1'de başlar, Chapter 2'de biter. Bir Skunk Ape el ilanını oku, sonra Kirk'ü ara. 3 görev: ilki ve sonuncusu yalnızca gece, sonuncusu yalnızca Lucia ile."},
+ {t:"Dr. Merle (No Flushers)",d:"Her chapter'da açılabilir. 1 görev: The Final Flush (haritada Meet at Frank's Waffles)."},
+ {t:"Freddie",d:"Her chapter'da açılabilir. 1 görev: Retest Freddie's Defenses."},
+ {t:"Kyle",d:"Chapter 2. Kelly County'deki Starlet Motel resepsiyonunun önündeki el ilanıyla başlar. 3 görev, sonuncusu Chapter 3'te gelir."},
+ {t:"Alvan",d:"Chapter 2. 2 görev: Gellhorn's Missing Tourists ve {x|Missing Person}."},
+ {t:"Yago",d:"Chapter 3, telefon mesajıyla başlar. 4 görev; ikisi yalnızca Jason, üçüncüsü (Race Against Yago) süreli."},
+ {t:"Papa Audacity",d:"Chapter 3. 6 görev: The Unknown Stuntman ile başlar."},
+ {t:"Pilot Pete",d:"Chapter 4, telefonla başlar; yalnızca Jason. 5 görev; teslimatlar süreli ve tüm paketler zamanında ulaşırsa her biri $20.000 öder."}]},
+ rel:["races"],p:["optional"]},
+{id:"ch4-a",n:"Family Matters",g:"B",ch:4,c:"hik",h:1,ns:1,ds:1,sc:4,d:"Complete Child's Play.",tr:"Chapter 4'teki bir ana hikâye görevini tamamla.",
+ st:["Chapter 4'teki {m4|Child's Play} görevini bitirince otomatik açılır.","Kaçırılamaz."]},
+{id:"ch4-b",n:"DWNFALL",g:"B",ch:4,c:"hik",h:1,ns:1,ds:1,sc:4,d:"Complete Headliners.",tr:"Chapter 4'teki bir ana hikâye görevini tamamla.",
+ st:["Chapter 4'teki {m4|Headliners} görevini bitirince otomatik açılır.","Kaçırılamaz."]},
+{id:"ch4-c",n:"Hi-Jacked",g:"B",ch:4,c:"hik",h:1,ns:1,ds:1,sc:4,d:"Complete VCIA Takedown.",tr:"Chapter 4'teki bir ana hikâye görevini tamamla.",
+ st:["Chapter 4'teki {m4|VCIA Takedown} görevini bitirince otomatik açılır.","Kaçırılamaz."]},
+{id:"ch4",n:"Top Of The World, Ma",g:"B",ch:4,c:"hik",h:1,ns:1,sc:4,d:"Complete Chapter 4.",tr:"Chapter 4'ü tamamla.",
+ st:["Chapter 4'ün tüm ana görevlerini bitir; kupa chapter'ın son görevinden sonra açılır.","Kaçırılamaz."],
+ warn:["Chapter 4'ün son görevinden önce ayrı bir slota manuel kayıt al."]},
+
+{id:"ch5-a",n:"Snow Storm",g:"B",ch:5,c:"hik",h:1,ns:1,ds:1,sc:5,d:"Complete Operation Savage Glory.",tr:"Chapter 5'teki bir ana hikâye görevini tamamla.",
+ st:["Chapter 5'teki {m5|Operation Savage Glory} görevini bitirince otomatik açılır.","Kaçırılamaz."]},
+{id:"final",n:"You Gotta Know When to Get Off",g:"G",ch:5,c:"hik",h:1,ns:1,sc:5,d:"Complete the final mission.",tr:"Hikâyenin son görevini tamamla.",
+ st:["Son ana görevi bitirince otomatik açılır.","Hikâyeden sonra serbest dolaşım devam eder; %100 listesi de o zaman görünür."],
+ warn:["Finale girmeden önce karaktere bağlı işleri bitir: Andy zinciri ve {t|lucia-pdl} Lucia ile; Bret, Tyrone ve Pilot Pete Jason ile; Personal Best, Hot Together ve Retail Therapy ikisiyle. {s5|Bazı rehberlere göre hikâyenin sonu, hangi karakterle oynayabileceğini kısıtlayabilir.}","Finalden önce ayrı bir slota manuel kayıt al."],
+ rel:["longroad"],p:["storyDone"]},
+
+{id:"longroad",n:"A Long Road",g:"G",ch:6,c:"gen",d:"Attain 100% Completion.",tr:"%100 tamamlanma oranına ulaş.",
+ when:"Hikâye sonrası; liste Progress > Stats > 100% Completion menüsünde açılır.",
+ st:["%100 listesi hikâye bitince görünür, ama hikâye boyunca yaptıkların sayılır.",
+ "35 madde var: 12 hikâye ve görev, 20 keşif ve aktivite, 3 tarama (Discovery).",
+ "Hiçbir madde kaçırılamaz; hepsi hikâye sonrasında serbest dolaşımda yapılabilir.",
+ "Liste esnek, oyunun aşağı yukarı %60'ı kadar: çoğu madde toplamın bir kısmını istiyor.",
+ "Önce tamamı istenenleri bitir: 22 banka işi, 7 Payday Loans, 8 kasa, 39 çete operasyonu, 33 sualtı keşfi, 42 poligon altını, 42 drone yarışı ve Bret'in 15 destesi.",
+ "Takip için %100 listesi sekmesini kullan."],
+ rel:["challenges","plat"]},
+{id:"plat",n:"Vice Got a Price!",g:"P",ch:6,c:"gen",d:"Congratulations! You're a Leonida Legend.",tr:"Diğer 54 kupanın hepsini kazan.",
+ when:"Diğer 54 kupa bitince.",
+ st:["Diğer 54 kupayı açtığın anda otomatik gelir.","Burada da diğerlerini işaretleyince kendiliğinden işaretlenir."],
+ rel:["longroad"]}
+];
+
+const SECT=[
+{ch:0,t:"Chapter'dan bağımsız",d:"Belirli bir göreve bağlı değil; serbest dolaşımda her an ilerletebilirsin. Çoğunu hikâyeden sonra toplu bitirmek daha verimli."},
+{ch:1,t:"Chapter 1"},{ch:2,t:"Chapter 2"},{ch:3,t:"Chapter 3"},{ch:4,t:"Chapter 4"},{ch:5,t:"Chapter 5"},
+{ch:6,t:"Hikâye sonrası",d:"Hikâye bittikten sonra kapanan son iki kupa."}];
+
+const PCT=[
+{t:"Hikâye ve görevler",en:"Story & Tasks",it:[
+ {k:"storyDone",t:"Hikâyeyi bitir",en:"Story Completion",b:1,tip:"Yukarıda “Bitti”yi seçince ya da final kupasını işaretleyince kendiliğinden tamamlanır."},
+ {k:"optional",t:"Opsiyonel görevler",en:"Optional Tasks",req:100,tip:"Çıktıkça yap. Moses ve Randy teslimatları, sentetik laboratuvarlar, meditasyonlar, Cal'ın balık görevleri ve Strangers & Freaks hepsi sayılır."},
+ {k:"gangOps",t:"Çete operasyonları",en:"Gang Operations Cleared",req:39,of:39,tip:"Her lokasyondaki tüm key valuable'ları al; harita ikonunun üstüne gelince kaç tane kaldığını görürsün."},
+ {k:"bankJobs",t:"Banka işleri",en:"Bank Jobs Fully Completed",req:22,of:22,tip:"Küçük bankalarda kasa çekmecesini ve kasayı birlikte al. Chapter 3'teki {m3|Credit Check} görevinden sonra açılır."},
+ {k:"payday",t:"Payday Loans işleri",en:"Payday Loan Jobs",req:7,of:7,tip:"Veznedarı tehdit et, parayı al, sonra arka odadaki kasayı soy."},
+ {k:"smash",t:"Smash 'N' Grab",en:"Smash 'N' Grabs",req:34,of:35,tip:"Vitrinle yetinme, arka odadaki kasayı da soy. Rehinciler Chapter 2'de, kuyumcular Chapter 3'te açılır."},
+ {k:"stickups",t:"Dükkân soygunları",en:"Stick Ups",req:50,of:91,tip:"50 farklı market, fast food ya da içki dükkânı. Hikâye boyunca yolda yap."},
+ {k:"narc",t:"Uyuşturucu satışı",en:"Narcotics Fenced",req:100000,m:1,step:5000,tip:"Çete operasyonlarından ve Cocaine Flamingo'lardan çıkanı bir Fence'e sat."},
+ {k:"jewel",t:"Mücevher satışı",en:"Jewelry Fenced",req:100000,m:1,step:5000,tip:"Kuyumcu soygunlarından çıkan mücevherleri sat."},
+ {k:"bills",t:"İşaretli banknot satışı",en:"Marked Bills Fenced",req:250000,m:1,step:5000,tip:"Banka soygunlarıyla kendiliğinden dolar. Dime on the Dollar kupasıyla aynı sayaç."},
+ {k:"vaults",t:"Banka kasaları",en:"Vaults Hit",req:8,of:8,tip:"Yalnızca büyük bankalar, Chapter 4'ten sonra. Çantaları taşıması için partnerini götür."},
+ {k:"vehFenced",t:"Araç satışı",en:"Vehicles Fenced",req:200000,m:1,step:5000,tip:"Randy'nin istek listesi işleri tek başına neredeyse yeter."}]},
+{t:"Keşif ve aktiviteler",en:"Exploration & Activities",it:[
+ {k:"kenton",t:"Kenton setleri",en:"Kenton Sets",req:5,of:7,tip:"Key Lento çevresinde hazine dalışları. Sualtı keşifleri için 7'sini de bitir."},
+ {k:"cards",t:"Koleksiyon kartı setleri",en:"Collectible Card Sets",req:15,of:18,tip:"Don't Touch My Deck kupasıyla aynı sayaç."},
+ {k:"wainkLoc",t:"WAiNK noktaları",en:"WAiNK Locations Scanned",req:100,of:108,tip:"You WAiNKer! kupasıyla aynı sayaç."},
+ {k:"underwater",t:"Sualtı keşifleri",en:"Underwater Discoveries",req:33,of:33,tip:"Kenton zincirinin parçası; hepsi gerekli."},
+ {k:"mags",t:"Dergi, kitap ve çizgi roman",en:"Magazines, Books & Comics",req:30,of:34,tip:"27 dergi, kitap ve çizgi roman ile 7 Book Swap. Bazıları görev binalarında kalıyor; 34'ün 30'u yeterli."},
+ {k:"medit",t:"Meditasyon noktaları",en:"Meditation Spots",req:15,of:18,lnk:"pma",tip:"Positive Mental Attitude sayfasındaki listeden işaretlenir; kupa 18'in hepsini istiyor."},
+ {k:"flamingo",t:"Cocaine Flamingo",en:"Cocaine Flamingos",req:100,of:125,tip:"Gagası siyah beyaz olanları vur; sarı gagalılar süs."},
+ {k:"playlists",t:"Özel çalma listeleri",en:"Unique Playlists",req:2,of:2,tip:"Posterleri WAiNK ile tara."},
+ {k:"styles",t:"Keşfedilen stiller",en:"Discovered Styles",req:70,of:79,tip:"Dövme dergilerini tara; lüks saatlerin çoğu çete operasyonlarında."},
+ {k:"races",t:"Kazanılan farklı yarışlar",en:"Unique Races Won",req:30,of:40,tip:"Earn Cash, Not Kudos kupasıyla aynı sayaç."},
+ {k:"raceGold",t:"Yarış challenge altınları",en:"Race Challenge Gold Medals",req:10,of:13,tip:"En kolay 10'unu seç."},
+ {k:"shoot",t:"Poligon altınları",en:"Shooting Range Gold Medals",req:42,of:42,tip:"The Shootist kupasıyla aynı sayaç. Her poligonda önce $5'lık Waiver Pass al."},
+ {k:"videogames",t:"Oynanan video oyunları",en:"Video Games Played",req:4,of:4,tip:"Her oyunu başlatıp çıkmak yeter; biri arcade salonlarında."},
+ {k:"pool",t:"Bilardo rakipleri",en:"Pool Opponents Defeated",req:5,of:7,tip:"Barlarda, tavernalarda ve kafelerde."},
+ {k:"minigolf",t:"Mini golf sahaları",en:"Mini Golf Locations Played",req:2,of:3,tip:"King Gator, Frontier Adventure Golf ya da Dino Golf Challenge; büyük golf sahaları sayılmıyor."},
+ {k:"hoops",t:"Basketbol potaları",en:"Basketball Hoops",req:90,of:100,tip:"90 farklı potada sayı at; aynı pota iki kez sayılmaz."},
+ {k:"droneTT",t:"Drone time trial",en:"Drone Time Trials",req:42,of:42,tip:"İlk iki yarışta par'ı geç; üçüncüsünü bitirmek yeterli."},
+ {k:"stunts",t:"Stunt'lar",en:"Stunts Completed",req:300,of:397,tip:"Cunning Stunts kupasıyla aynı sayaç."},
+ {k:"chal",t:"Challenge'lar",en:"Challenges Completed",req:70,of:80,tip:"One Last Thing kupasıyla aynı sayaç."},
+ {k:"decks",t:"Bret'in Target Deck'leri",en:"Bret's Target Decks",req:15,of:15,tip:"Yalnızca Jason. Biraz av gerektirir."}]},
+{t:"Tarama",en:"Discovery",it:[
+ {k:"vehBase",t:"Temel model araçlar",en:"Base Model Vehicles Scanned",req:200,of:277,tip:"Trafiği WAiNK ile tara. Özel standout araçlar sayılmaz, tekne ve uçaklar sayılır."},
+ {k:"weapons",t:"Standart silahlar",en:"Standard Issue Weapons Found",req:50,of:66,tip:"Her silahı bir kez eline almak yeter. Expanded yazan Ammu-Nation'lar hepsini satar."},
+ {k:"animals",t:"İncelenen hayvanlar",en:"Animals Studied",req:100,of:255,tip:"Dürbünle incele; avlamak gerekmez. Her köpek ve kedi cinsi ayrı sayılır."}]}
+];
+
+const FACTS=[["Zorluk","4/10"],["Platin süresi","~200 saat"],["Hikâye","60–80 saat"],["Online kupa","Yok"],["Kaçırılabilir","0, ama 2 risk"],["Oynanış","Tek seferde biter"]];
+const RULES=[
+["Hile kodu girme","Hile girdiğin oturumda kupalar ve kayıt kapanıyor. Kupa kovaladığın kayıtta asla hile kullanma."],
+["Manuel kaydı alışkanlık yap","15 manuel slot ve 1 otomatik kayıt var; manuel kayıt Chapter 1'de Brian'ın ilk görevinden sonra açılıyor. Her chapter'ın başında ve sonunda, kum saatli görevlerden ve finalden önce ayrı bir slota kaydet."],
+["Görev tekrarı ve madalya yok","Ana görevlerde altın madalya ya da tekrar oynama yok; hikâyeyi rahatça oyna."],
+["Bildirimleri aç","Ayarlardan arayüz bildirimlerini ve Criminal Profile bildirimlerini aç; sayaçları takip etmek kolaylaşır."],
+["Zorluk önemsiz","Zorluk ayarı kupaları etkilemiyor; online kupa da yok."]];
+const RISKS=[
+["Race Against Yago (Chapter 3)","Süreli ve kaçırılabilir. Atlarsan Yago'nun sonraki görevleri kilitlenebilir ve {t|sf} riske girer. Pembe, kum saatli Limited Time görevi çıkınca hemen yap; buluşmada Freeway Run'ı seç."],
+["Balkon meditasyonu (Chapter 1)","{t|pma} için gerekip gerekmediği tartışmalı. PowerPyx'e göre kaçırırsan yerine Learn to Meditate Together çıkıyor; yine de önlem olarak yap: {m1|Down to Earth} görevinden sonraki sabah mutfakta Lucia ile konuş ve onu balkona takip et."],
+["Karaktere bağlı işler, finalden önce","Lucia: Andy zinciri ve {t|lucia-pdl}. Jason: Bret, Tyrone ve Pilot Pete. İkisi: {t|personal}, {t|hot}, {t|retail} ve meditasyonlar. {s5|Bazı rehberlere göre hikâyenin sonu, hangi karakterle oynayabileceğini kısıtlayabilir.}"],
+["Chapter 1'de para biriktirme","{s1|Chapter 1'in sonunda cebindeki nakit hikâye gereği gidiyor.} Rehberlere göre Family Savings'teki para korunuyor; saklamak istediğini oraya yatır."],
+["Criminal Profile","Irredeemable seviyesi o karakter için kalıcı. Kupaya engel değil ama polis görür görmez ateş açar."]];
+const STEPS=[
+{t:"Hikâye ve yol üstündeki işler",time:"60–80 saat",d:"Hikâyeyi oynarken çıkan opsiyonel görevleri yap (%100 için 100 tane lazım), WAiNK ile araç ve noktaları tara, dürbünle hayvan incele, kartları topla. Yan zincirleri açıldıkça bitir. Kupa adlarına dokunarak o kupanın sayfasına geçebilirsin.",
+ g:[
+ {ch:1,it:["{m1|Feng Shui} sonrası Cal'ın balık yarışını kazan: {t|baited}","Kirk'ün zincirine başla ({t|sf}; ilk görev gece)","Kenton'ın dalışlarına başla","Balkon meditasyonunu yap ({t|pma} için önlem)","Para biriktirme; saklamak istediğini Family Savings'e yatır","Chapter sonunda ayrı slota kayıt al"]},
+ {ch:2,it:["{m2|Coffee Break} sonrası: {t|hot} ve {t|personal}","Bret zinciri (Jason): {t|fair}","Billy zinciri: {t|lone}","Moses'la tanıştıktan sonra: {t|spot}","{m2|Daily Driver} sonrası garaj almaya başla: {t|boxes}","Kingpin Bowling operasyonu: {t|bowling}","Kyle ve Alvan zincirleri ({t|sf})"]},
+ {ch:3,it:["Race Against Yago çıkınca hemen yap (süreli)","{m3|Yasmani's Jewelry Jobs} sonrası: {t|sneak} ve {t|retail}","{m3|Credit Check} sonrası: {t|dime}'a başla, {t|lucia-pdl} (Lucia, yalnız)","{m3|Clonin' Keys, Makin' GS} sonrası: {t|capital} ve Randy zinciri ({t|supply})","{m3|Here, Kitty Kitty} sonrası: Tyrone zinciri ({t|spin}, Jason)","Andy zinciri (Lucia): {t|andy}","Kenton'ın son görevi: {t|kenton}","Yago ve Papa Audacity zincirleri ({t|sf})"]},
+ {ch:4,it:["That's Where The Money Is… sonrası kasa soygunları: {t|vaults} ve {t|blitz}; %100 için 8 kasanın hepsini yap","Pilot Pete zinciri (Jason): {t|sf} için son zincir","Chapter 4'ün son görevinden önce kayıt al"]},
+ {ch:5,it:["Finalden önce karaktere bağlı işler bitti mi? Yukarıdaki risk listesine bak","Finalden önce ayrı slota kayıt al, sonra hikâyeyi bitir"]}]},
+{t:"Hikâye sonrası %100 listesi",time:"~100 saat",d:"Liste oyunda Progress > Stats > 100% Completion altında açılır; takibi %100 listesi sekmesinden yap.",
+ it:["Önce tamamı istenenler: 8 kasa, 39 çete operasyonu, 22 banka işi, 7 Payday Loans, 33 sualtı keşfi, 42 poligon altını, 42 drone yarışı ve Bret'in 15 destesi","Sonra kısmi olanlar: 200 araç taraması, 100 hayvan, 15 kart seti, 300 stunt, 70 challenge ve diğerleri","Bu sırada kupaların çoğu kendiliğinden gelir: {t|stunts}, {t|shootist}, {t|topfun}, {t|races}, {t|waink}, {t|whip}, {t|deck}, {t|challenges} ve {t|pma}"]},
+{t:"Strangers & Freaks ve temizlik",time:"~10 saat",d:"Eksik kalan tek seferlik kupaları topla.",
+ it:["{t|sf}: 8 zincir tamam mı? Kupa ilerleme yüzdesinden kontrol et","Tek seferlikler: {t|catchme}, {t|tank}, {t|beginning}, {t|tenpin}, {t|truth}, {t|gunslinger}, {t|arcade}, {t|master} ve {t|goodtime}","{t|longroad} gelince platin kendiliğinden açılır: {t|plat}"]}];
+
+/* İngilizce metinler. T, SECT, PCT ve yol haritasındaki Türkçe alanların birebir karşılığı:
+   aynı liste uzunlukları, aynı sıra ve aynı {m3|…}/{s1|…}/{x|…}/{t|id} işaretleri (işaretli içerik İngilizce). */
+const EN={T:{
+"stunts":{"tr":"Complete 250 stunts.","when":"From the moment free roam opens; it's most efficient to do most of them in one go after the story.","prep":["A small plane or helicopter (for under-bridge flights and knife flights)","A parachute (for BASE jumps)","A fast car or motorbike for ramp jumps"],"st":["There are 397 stunts on the map: 130 ramp jumps, 202 under-bridge flights, 40 knife flights (tilting the plane sideways through a narrow gap) and 25 BASE jumps. Any 250 of them are enough for the trophy.","Start with the under-bridge flights: they're the fastest and easiest type. Fly a small plane under the bridges region by region.","Do the ramp jumps with a fast vehicle whenever you come across them on the road.","Find the knife flights and BASE jumps from their map markers.","Each stunt counts once; you don't need to do the extra challenges on the stunt markers.","Track what's left in the Progress menu and on the map; the trophy pops once you pass 250."],"tip":["The 100% list wants 300 stunts; don't stop at 250, carry on to 300."],"cnt":"Stunts completed"},
+"master":{"tr":"Try all 9 activity types at least once.","when":"Anytime; some activities may be added to the map as the story progresses.","st":["Do each of the 9 activity types below at least once and check it off in the list.","Cal's missions cover fishing, and Griffin (Vice City) or Rodgers Ranch (Kelly County) covers the shooting range.","Pool tables are in bars, taverns and cafés; basketball hoops are everywhere.","Taking part isn't enough for the race item: you need to win a race or a drone race.","For the arcade, playing one of the games on the TV at home is enough.","Most of them get done naturally while you chase the other trophies."],"cl":["Fishing","Hunting","Golf","Shooting range","Pool","Basketball","Arcade game","Win a race or drone race","Do a stunt"]},
+"shootist":{"tr":"Get all 42 gold medals at the shooting ranges.","when":"Anytime once you find the ranges; you can leave it until after the story.","prep":["A $5 Waiver Pass at each range","No need for your own guns; rented weapons are enough for gold"],"st":["There are 2 shooting ranges in the game: Griffin Shooting Range (northwest Vice City) and Rodgers Ranch (northeast of Port Gellhorn, Kelly County).","At each range, talk to the clerk in the shop and buy the $5 Waiver Pass; the challenges are then marked on the map.","Griffin has 6 challenges and 18 golds, Rodgers Ranch has 6 challenges and 24 golds; you need all 42 golds, just finishing isn't enough.","Rented weapons are good enough for gold; you don't need to bring your own.","Leave any challenge you get stuck on for later. Every challenge you finish or abandon permanently raises your Focus stat, and higher Focus makes aiming easier."],"tip":["Rodgers Ranch is the best place to raise Focus.","Medals unlock ammo cheats (25 bronze, 25 silver, 25 gold). If you enter a cheat, trophies are disabled for that session."],"cnt":"Gold medals"},
+"topfun":{"tr":"Win a drone race at each of the 14 Top Fun locations.","when":"During or after the story.","prep":["A boat or aircraft for Dalton Island"],"st":["Leonida has 14 Top Fun drone locations, each with 3 courses (42 in total). The locations are in the list below.","When you get within about 100 m of a location, a blue activity icon appears; start the first time trial.","Winning one race at each location is enough for the trophy; check off each location as you win there.","The 100% list needs all 42 courses: beating par on the first two unlocks the third, and finishing that one is enough. Since 100% needs them anyway, clear each location 3/3 in one visit.","There's no road to Dalton Island; go by boat or aircraft."],"tip":["Go full throttle on the straights and slow down before sharp turns: hitting an obstacle costs far more time than braking.","Look ahead to the next gate; if you keep clipping the same obstacle, take that turn wider.","Discovered locations: Map > Activities > Top Fun Drones. Progress: Progress > Activities > Top Fun Drones."],"cl":[{"t":"Hamlet","d":"Deep Roots, Power Station South, Power Station North"},{"t":"Watson Bay","d":"Leonida RC Raceway, Watson Bay, Marshland Animal Park"},{"t":"Capri","d":"Capri Train Station, Ravella Drive, Capri Lake"},{"t":"Buckskin Swamp","d":"Kowaachobee Village, Swampy Sal's Safari Park, Camp Moonflower"},{"t":"Balsero","d":"Navitrak, Apollo Aggregates, Tisha-Wocka Flea Market"},{"t":"Downtown","d":"Future Leonida Art Museum, Shoreline Market, Wildland Zoo"},{"t":"Dalton Island","d":"Avarice Petroleum, The Jamaica, Ivory Towers (boat or aircraft only)"},{"t":"Vice Beach","d":"Leaf Links, Vice Regal Hotel, St. Vitus Medical Center"},{"t":"Waning Sands","d":"Hot Skidz, Thundergolf, Evergreen Mall"},{"t":"Ambrosia","d":"Captain O'Malley Marina, Allied Crystal, Waste Transfer Services"},{"t":"Port Gellhorn","d":"Manifest Canyon, Red Apple Orchard, Port Gellhorn"},{"t":"Draper Island","d":"Draper Island Terminal, Draper Refinery East, Draper Refinery West"},{"t":"Moreau Sawmill","d":"Abandoned Mining Pit, Adler Creek, Macalister Gold Mine"},{"t":"Millport","d":"Millport, Rushwood Logging, Tallaloko Lakeside Resort"}]},
+"races":{"tr":"Win 20 different races.","when":"As the venues appear; some of them unlock in Chapters 2 and 3.","prep":["Some cash for entry and vehicle rental fees (you come out ahead once you win)"],"st":["There are 40 different races in the game; the trophy pops after you win 20 different ones. Winning the same race again doesn't count.","Race venues appear on the map with a blue icon when you get within about 100 m. The next race at a venue unlocks after you play the previous one.","Track your progress under Map > Activities (dumbbell icon) > Racing.","Gellhorn International Raceway alone offers 11 races, but first you have to play the intro race and the 5-race Keep it PG series.","The venues and how many races each one offers are below."],"loc":["Hit 'N Run VC: Salton (3), La Perle (2), Ocean Beach (2), Gloriana Key (2). Vice City, Chapter 3; tied to Yago's first mission.","Animal Crackers: Grayson, Redshaw's, Ranchers and Big Pine (2 each). Lummox and Mariana County.","Gellhorn International Raceway (11). Kelly County, south of Port Gellhorn.","Boone Speedway, elimination races (2). Vice Dale County, southwest of Hamlet.","Ambrosia Raceway, demolition races (2). Kelly County, north Ambrosia.","Thrillbilly Mud Club: Dirt Track (6) and Oval (2). North Kelly County; unlocks with Billy's chain in Chapter 2."],"tip":["The 100% list wants 30 different races; carry on to 30.","The 13 separate Race Challenges (medal time trials) don't count here; they're a separate item on the 100% list."],"cnt":"Different races won"},
+"arcade":{"tr":"Play an arcade game through to the end.","when":"Anytime.","st":["You can play 3 video games on the TV at home; the fourth, Bang For Your Buck, is in the arcades on the map.","Pick any one and play it to the end; you don't need to do the game's own challenges."],"tip":["For 100% you need to launch all 4 games once; starting one and quitting is enough."]},
+"pma":{"tr":"Do all 18 meditations at the 10 meditation spots.","when":"Anytime; you can switch freely between the two characters after the {m2|Coffee Break} mission in Chapter 2.","st":["Leonida has 10 meditation spots and 18 meditations in total. The spots appear on the map with a purple icon when you pass nearby.","At eight spots, meditate separately as Jason and as Lucia; each counts on its own. Check off each character separately in the list below.","In the minigame, keep the analog sticks inside the highlighted areas.","Once the other 17 meditations are done, Ascent Mountain on the summit of Mount Kalaga is added to the map; the last meditation is there and counts once.","The balcony meditation in Chapter 1 is also one of the 18. According to PowerPyx, if you miss it, Learn to Meditate Together appears in its place once you can play both characters, and you have to do it before the other spots open up."],"tip":["The 100% list wants 15 of the 18; the trophy wants all of them.","Meditating also raises your Focus stat."],"warn":["As a precaution, do the balcony meditation in Chapter 1: the morning after the {m1|Down to Earth} mission, talk to Lucia in the kitchen and follow her to the balcony. Guides disagree on whether the trophy needs it."],"cl":[{"t":"Jason's House balcony","d":"Key Lento; Chapter 1 only, after {m1|Down to Earth}. If you missed it, Learn to Meditate Together takes its place.","s":["Done"]},{"t":"Smooth Sand","d":"Mariana County: small sand island off the west coast of Capri","s":["Jason","Lucia"]},{"t":"Swamp","d":"Kelly County: wooden pier next to the watchtower in Buckskin Swamp","s":["Jason","Lucia"]},{"t":"Worn Stone","d":"Kelly County: bank of the Emerald River at Camp Moonflower","s":["Jason","Lucia"]},{"t":"Red Rocks","d":"Kelly County: where the railway crosses the highway in Manifest Canyon","s":["Jason","Lucia"]},{"t":"Water Wheel","d":"Lummox County: water wheel of the ruined riverside paper mill in south Moreau","s":["Jason","Lucia"]},{"t":"Jutting Cliff","d":"Lummox County: next to a tower overlooking a mine in Mount Kalaga National Park","s":["Jason","Lucia"]},{"t":"Waterfall","d":"Lummox County: northwest of Tallaloko, a spot facing the waterfall on the east-flowing river","s":["Jason","Lucia"]},{"t":"Seaside","d":"Leonard County: rocky outcrop on the beach east of Waning Sands","s":["Jason","Lucia"]},{"t":"Ascent Mountain","d":"Lummox County: stone circle on the summit of Mount Kalaga; opens after the other 17","s":["Done"]}]},
+"deck":{"tr":"Complete 3 collectible card sets.","when":"Cards can be collected after the {m1|Gone Fishing} mission in Chapter 1.","st":["There are 18 sets and 480 cards in total. Cards sit at fixed spots inside and outside buildings; grab every card you see.","Completing any 3 sets is enough for the trophy. See which cards you're missing under Progress > Collections > Collectible Cards.","Some cards also turn up as duplicates elsewhere; a duplicate doesn't count toward a set twice, but you can sell it at a pawn shop."],"tip":["The 100% list wants 15 of the 18 sets, which means at least 372 cards. It's the longest collection grind in the game; collect throughout the story."],"cnt":"Sets completed"},
+"waink":{"tr":"Scan 100 different locations with the WAiNK app.","when":"From the start of the game; WAiNK is already on the phone.","st":["Open the WAiNK camera on the phone: hold D-pad Up and scan with R1.","There are 108 scannable locations: 31 Landmarks, 35 Curiosities, 23 statues, 4 Peewee's billboards and 15 No Flusher tags. 100 are enough for the trophy.","Exploring on foot is the most efficient; start with the landmarks and statues in the cities.","The same camera scans vehicles, posters and magazines too; do them all together as you explore."],"tip":["The 100% list also wants 100/108; the two finish together."],"cnt":"Locations scanned"},
+"whip":{"tr":"Discover 100 different vehicles.","when":"From the start of the game.","st":["Scanning a vehicle in traffic with WAiNK counts as discovering it; you don't need to drive it.","Stand by a busy main road and scan the passing vehicles one by one.","Track progress under Touchpad > Progress > Vehicles."],"tip":["The 100% list wants 200 of the 277 base models (special standout vehicles don't count; boats and planes do). This trophy comes naturally along the way."],"cnt":"Vehicles discovered"},
+"goodtime":{"tr":"Explore the whole map and clear the fog.","when":"Anytime; easiest once you have a plane.","prep":["A plane or helicopter"],"st":["The trophy pops once the fog on the map is completely gone.","A plane is the fastest way: sweep the map in strips, from the edges toward the middle.","If you think you're done, zoom in on the map and look for leftover patches of fog on coasts, islands and corners."]},
+"challenges":{"tr":"Complete 50 of the 80 challenges.","when":"Anytime; leave it for the end.","st":["The list is in the Progress > Challenges menu; there are 80 challenges in total.","Most of them progress naturally as you play. Near the end of the game, open the list and pick the quickest of the ones left."],"tip":["The 100% list wants 70/80; you can skip the 10 hardest.","Challenges unlock vehicle cheats; if you enter a cheat, trophies are disabled for that session."],"cnt":"Challenges completed"},
+"gunslinger":{"tr":"Take down 5 enemies in a single use of Combat Focus.","when":"Anytime; easiest in gang operations.","prep":["Shotgun","Adrenaline"],"st":["Find a big group of enemies; a gang operation is best. For example, the bikers gathered on the roof at Irons Building Supply in Ambrosia.","Get in close and, while aiming, activate Combat Focus with L3 + R3.","To make it last longer, hold L1 and press Triangle (Adrenaline).","Take down 5 enemies before Focus runs out. Gang members count; police, soldiers and civilians don't."],"tip":["The shooting range, golf, pool, fishing and headshots all help raise your Focus level."]},
+"pest":{"tr":"Rob one illegal operation from each of the 9 groups.","when":"Anytime; operations show up on the map with a yellow icon.","st":["Leonida has 9 groups and 39 illegal operations in total. They're listed in the map filter under Robberies > Illegal Operations.","Hover over an icon to see how many key valuables it holds: usually special weapons, luxury watches and a safe full of cash.","Hit one operation from each group, grab the key valuables and get out; check off each group you rob below.","You can also see which groups are missing in-game under Progress > Gangs."],"tip":["For 100% you need every key valuable in all 39 operations. A finished operation stays grey for a while and then reopens; grab anything you missed then.","Sell the drugs you find to a Fence: it counts toward the Narcotics Fenced ($100,000) item on the 100% list.","Operations you rob in Chapter 1 count too, but {s1|the cash in your pocket is taken away by the story at the end of Chapter 1}, so leave farming operations for money until later."],"cl":[{"t":"Kingfishers","d":"Fishing Shacks, Sunrise RV Park, Manatee Motel"},{"t":"Kolts & Associates","d":"Kingpin Bowling, June Warehouse, La Cascara Motel, Brooks Boatworks, Stash House"},{"t":"M7","d":"M7 Compound, Weed Grow"},{"t":"La Polilla Negra","d":"Palmer Fishing Warehouse, Watson Bay Safehouse"},{"t":"Final Chapter","d":"Farm Fix Meth Lab, Biker Hideout, Hog Stars Garage, Irons Building Supply"},{"t":"San4San","d":"La Perle Trap House, Illegal Sneaker Trade, JanJak's Garage, Parlor Apartments and a studio"},{"t":"PTT Youngin$","d":"Southside Trap House, Kamar Devon Community Center (the Ultimate Edition's Illegal Goods Store isn't needed)"},{"t":"The Guardia Brothers","d":"Saber Shipping Yard, Casa Guardia, Saber Shipping Facility"},{"t":"Other Criminals","d":"13 operations; for example Ocean Beach Lab, Walker Farm, Gas Station Meth Front"}]},
+"treat":{"tr":"Spend a total of $100,000 in stores.","when":"Anytime; spending adds up.","st":["Spending is cumulative; you don't have to spend it all at once.","Shops that count: mod shops, Pay 'n' Spray, Ammu-Nation, clothing and shoe stores, barbers and beauty salons, tattoo parlors and electronics stores.","The most expensive items are weapons, vehicle mods and tattoos; do your big spending on those."],"tip":["{s1|The cash in your pocket is taken away by the story at the end of Chapter 1.} So don't hoard money in Chapter 1; spending it in shops at least advances this counter.","Save the big shopping for after the bank vault heists in Chapter 4."],"cnt":"Total spent"},
+"actions":{"tr":"Perform 500 actions that affect your Criminal Profile.","when":"Anytime; they add up as you play.","st":["Every action that changes your Criminal Profile counts; most of them pile up naturally as you play.","To keep track, turn on the Criminal Profile notifications for the HUD in the settings.","If you're still short at the end of the story, the fastest way is running into pedestrians or cops with a vehicle."],"warn":["If your profile reaches Psycho or Irredeemable, the police open fire on sight, and Irredeemable is permanent for that character. It doesn't block the trophy but it makes the game harder, so make a manual save first."],"cnt":"Actions"},
+"tenpin":{"tr":"Kick 10 pedestrians over from a two-wheeler within 60 seconds.","when":"Anytime.","st":["Get on any motorbike or bicycle.","Head somewhere crowded: downtown Vice City or Ocean Beach.","Within 60 seconds, knock down 10 pedestrians by kicking them with Square.","If the police come after you, lose them and try again."]},
+"catchme":{"tr":"Steal a passenger plane from a gate at VCIA and take off.","when":"Anytime.","st":["Go to Vice City International Airport (VCIA). Pick a plane that's connected to a jet bridge; planes on the runway don't count.","Departure gates E3/E4 are the easiest: climb the stairs next to the jet bridge and get into the cockpit.","Back the plane out to the runway and take off.","The trophy pops once you're about 1 km away from the airport."]},
+"tank":{"tr":"Steal a tank from the military base and destroy enemies with it.","when":"Anytime.","prep":["Armor and health boosts"],"st":["Go to Mile Zero Air Station in southwest Mariana County; the tanks are in the southern part of the base.","You can ram through the gate or jump in from the stunt ramp next to the southeast entrance.","Get in a tank and shoot enemies until the trophy pops.","You get a high wanted level the moment you enter the base; get away from it once you're done."]},
+"beginning":{"tr":"Have a cocktail with a view in Ocean Beach.","when":"Anytime you can get to Ocean Beach.","st":["Go up to the Ocean View Rooftop Bar in Ocean Beach.","Order an Apple Martini from the bartender.","Drink it while standing next to the bar; the trophy pops."]},
+"truth":{"tr":"Find one of Leonida's hidden surprises.","when":"Anytime; at night and alone.","prep":["After 2:00 a.m. in-game","No partner with you"],"st":["Without your partner, go after 2:00 a.m. to the road northwest of the Starlet Motel in Kelly County.","If there's a car with flashing hazard lights on the road, follow the path from it into the woods.","At the end of the path, {x|a UFO and a woman abducted by aliens} are waiting for you: {x|talk to the woman, agree to help and take her back to her car}.","The event doesn't happen every night; if there's no car, leave and come back later."]},
+"paradise":{"tr":"Complete the first main mission of Chapter 1.","st":["Once the prologue ends you start playing as Jason; the trophy pops automatically when Chapter 1's first main mission, {m1|Gone Fishing}, is complete.","Can't be missed."]},
+"baited":{"tr":"Beat Cal in a fishing competition.","when":"Chapter 1, after the {m1|Feng Shui} mission.","st":["After the mission, Cal texts you and marks a fishing spot west of Key Lento.","Go to the marker and start Cal's fishing mission.","Land a better catch than Cal in the competition; the trophy pops."],"tip":["Cal's fishing missions also count toward the optional missions on the 100% list.","Fishing is one of the activities for Master of None."]},
+"ch1":{"tr":"Complete Chapter 1.","st":["Finish all of Chapter 1's main missions.","The trophy pops once the first mission of Chapter 2 ({m2|What's in the Bag?}) is complete.","Can't be missed."],"warn":["Before you finish Chapter 1: do the balcony meditation (a precaution for Positive Mental Attitude) and deposit any money you want to keep in Family Savings. Shirley's two side missions are also exclusive to Chapter 1, but no trophy or 100% item needs them; they close once {m1|Tourist Trap} starts."]},
+"trust":{"tr":"Complete a main story mission in Chapter 2.","st":["Pops automatically when you finish the {m2|Breakfast Run} main mission in Chapter 2.","Can't be missed."]},
+"hot":{"tr":"Lose a 4-star wanted level together with your partner.","when":"Chapter 2, after the {m2|Coffee Break} mission.","prep":["Your partner with you (call them with D-pad Right + Triangle)","A fast vehicle for the getaway"],"st":["Call your partner over.","With your partner by your side, get a 4-star wanted level.","Leave the red search zone together and lose the cops completely; the trophy pops once you're out of the zone.","The easiest escape spot is the train tunnel north of Ambrosia in Kelly County."],"tip":["It usually comes naturally during the big bank vault heists in Chapter 4.","If the stars drop early, no problem: reload your save and try again."]},
+"retail":{"tr":"Rob 3 stores in a row with your partner without losing your wanted level.","when":"Possible after {m2|Coffee Break} in Chapter 2; the easiest method opens up in Chapter 3.","prep":["Armor","Sticky bombs","Zombix or Adrenaline"],"st":["The easiest option is the 3 jewelry stores in north Vice City; they open after the {m3|Yasmani's Jewelry Jobs} mission in Chapter 3.","Rob the first store with your partner and blow the safe in the back room with a sticky bomb.","Before the flashing wanted level drops, head straight to the next store and finish all three back to back.","The trophy pops about 30 seconds after you leave the third store; if it doesn't, rob a fourth."],"tip":["A failed attempt isn't permanent; if the wanted level drops early, reload your save and try again."]},
+"personal":{"tr":"Max out both Jason's and Lucia's Strength stat.","when":"Chapter 2, after the {m2|Coffee Break} mission.","st":["Check your stats under Touchpad > Jason & Lucia.","Find gyms with the Map > Activities filter.","Work out while they're together: when one trains, the other trains automatically too.","The trophy pops once both characters' Strength bars are full.","After the story ends, you can also work out at home."]},
+"fair":{"tr":"Hunt a unique animal for Bret.","when":"Chapter 2; Bret texts Jason after the {m2|Coffee Break} mission.","prep":["Play as Jason","Binoculars (to study animals)"],"st":["When the text arrives, go to the marker in Lummox County, start the Veteran Hunted mission and get into Bret's pickup. If no text has come yet, progress the story.","Bret teaches you to track: study the animal first, then make the requested shot, pick up the carcass and take it to Bret's processing area.","After that, Bret's 15 Target Decks (hunting lists) open up; the last three decks contain unique animals.","Hunt a unique animal with a single clean headshot (L3 + R3 for slow motion) and deliver the carcass to Bret; the trophy pops.","Shortcut: Bret sends hints for nine unique animals. If you hunt one and call Bret, he comes to collect the carcass and the trophy can come early."],"tip":["Your reward is the Killtelligence SM-69 rifle; get it from the weapon lockers at Ammu-Nation.","The 100% list wants all 15 of Bret's decks."],"cnt":"Target Decks (for 100%)"},
+"lone":{"tr":"Finish Billy's mission chain.","when":"Chapter 2, after the {m2|Coffee Break} mission.","st":["Go to the Thrillbillies Mud Club in north Kelly County; Billy's chain starts there.","The chain has 5 missions. After each one, Billy calls you about the next; this can take a while, so progress the story while you wait.","The third mission can only be done alone, without your partner around.","The trophy pops when the fifth and final mission is complete.","Billy doesn't count toward the Strangers & Freaks trophy."],"tip":["This chain also unlocks the 8 races at the Mud Club, which helps with Earn Cash, Not Kudos."],"cl":["Check Out the Mud Club","{x|Twist Wrist, Smash, Grab}","{x|Mall Rats}","{x|The Impaler}","{x|Hometown Heroes}"]},
+"bowling":{"tr":"Rob the bowling alley operation in Port Gellhorn.","when":"Chapter 2; the {m2|Hit Kingpin Bowling} mission marks the operation on the map.","prep":["A sticky bomb for the safe (if you don't know the code)"],"st":["Go to the Kingpin Bowling gang operation in Port Gellhorn.","Take the luxury watch in the southeast office.","Take the Gutterball Moreland 850 shotgun from the northeast table.","Open the safe in the northeast hallway: the code is 0300 (or blow it with a sticky bomb).","The trophy pops once you escape the police and lose your wanted level. If you miss something, you can come back later for the rest."]},
+"boxes":{"tr":"Buy all 8 purchasable garages.","when":"Chapter 2, shortly after the {m2|Daily Driver} mission.","prep":["About $160,000"],"st":["Shortly after the mission, the Vice City Real Estate app is installed on your phone.","Open the app, pick a garage and pay the listed price. Prices range from $4,000 to $40,000, about $160,000 in total.","Garages the story gives you for free and edition bonus garages don't count; only the 8 purchasable garages do.","Check off the ones you've bought below; the trophy pops once all 8 are done."],"tip":["Each garage adds a parking space for a registered vehicle; you need those for On the Spot too.","You'll raise the money much faster with the vault heists in Chapter 4."],"cl":["Mitchel Auto Center (Kelly County; the cheapest, $4,000)","Persistence Road Garage (west Bellville, Leonard County)","7th Avenue Garage (Vice-Dale County, east of VCIA)","Store N' Bolt","Wyatt Motors (Ambrosia)","Vela Rota Drive Garage (Capri)","Bonita Court Garage (Vice City)","Atlantic Court Garage (Ocean Beach; the priciest, $40,000)"]},
+"spot":{"tr":"Register 10 vehicles with the Scooter Bros app.","when":"The Scooter Bros app is installed after the mission where you meet Moses in Chapter 2.","prep":["A free parking space (garage)","Cheap stolen cars or motorbikes"],"st":["Steal a vehicle and take it to Moses's garage in Port Gellhorn.","In the garage, choose Respray first, then Register.","At first Moses only accepts vehicles without a tracker. After the first mission of Chapter 3, Moses texts you: from then on you can also register vehicles with a Standard Tracker at any Pay 'n' Spray for a fee.","Registered vehicles need a parking space; progress this together with Little Boxes.","To keep costs down, register cheap cars and motorbikes; the trophy pops on the 10th registration."],"cnt":"Registered vehicles"},
+"ch2":{"tr":"Complete Chapter 2.","st":["Finish all of Chapter 2's main missions.","The trophy pops once the first mission of Chapter 3 ({m3|Welcome to Vice City}) is complete.","Can't be missed."]},
+"sneak":{"tr":"Rob a jewelry store without being detected.","when":"Chapter 3, after the {m3|Yasmani's Jewelry Jobs} mission.","prep":["Snap Gun (from the mission)"],"st":["After the mission you get the Snap Gun, which picks locks silently.","Pick a jewelry store; a good option is Richardson Jewelry & Diamonds in Vice City.","Open the back door with the Snap Gun and get in without anyone seeing you.","Find the note with the safe code in the back room and empty the safe.","Disable the alarm and destroy the security footage.","Leave without being spotted; the trophy pops shortly after."]},
+"dime":{"tr":"Make $250,000 by fencing marked bills.","when":"Chapter 3, after the {m3|Credit Check} mission.","prep":["Dye Pack Jammer (from the mission)"],"st":["Thanks to the Dye Pack Jammer, bank and Payday Loans robberies yield marked bills.","Sell this money to a Fence (a buyer of stolen goods); Yasmani pays the most.","The total is cumulative; you don't need to fence $250,000 in one go.","A single big bank vault can bring in up to $205,000, so it fills up fast with the vault heists in Chapter 4."],"tip":["Same counter as the Marked Bills Fenced ($250,000) item on the 100% list."],"cnt":"Marked bills fenced"},
+"lucia-pdl":{"tr":"A hidden, Lucia-only robbery trophy that unlocks in Chapter 3.","when":"Chapter 3, after the {m3|Credit Check} mission.","prep":["Play as Lucia","No partner with you"],"st":["As Lucia, without your partner, go to the Payday Loans branch in Little Cuba, Vice City.","Take out the teller and the security guard.","Break down the door and take the cash from the three cash drawers.","Escape on foot, not in a vehicle, and get far enough away; the trophy pops after a delay."]},
+"capital":{"tr":"Drive a car out of the dealership through the showroom window.","when":"Chapter 3, after the {m3|Clonin' Keys, Makin' GS} mission.","prep":["Key Cloner (from the mission)"],"st":["Go to the dealership in south Vice City and find the blue Banshee; only this car counts.","Start the car with the Key Cloner.","Drive straight out through the showroom window and keep going; the trophy pops after a short delay."]},
+"supply":{"tr":"Finish Randy's mission chain.","when":"Chapter 3, after the {m3|Clonin' Keys, Makin' GS} mission.","prep":["Key Cloner (for expensive cars)","WAiNK (to check whether a car is on the list)"],"st":["The mission gives you the Key Cloner and Randy's wish list; the car you steal in that mission already counts toward the list.","Find the sports cars on the list: Randy marks some of them, but they also turn up in traffic or parked outside buildings.","Scan a car with WAiNK to see whether it's on the list.","Deliver the cars undamaged to his garage in west Vice City: he pays $30,000–35,000 per flawless car, and damage lowers the price.","The trophy pops when the chain's fourth mission is complete."],"tip":["The list is limited; a car you've already delivered won't pay out again.","These deliveries also cover most of the Vehicles Fenced ($200,000) item on the 100% list."],"cnt":"Cars delivered"},
+"spin":{"tr":"Finish Tyrone's mission chain.","when":"Chapter 3, after the {m3|Here, Kitty Kitty} mission.","st":["Tyrone's chain only opens up for Jason.","Destroy the marked synthetic drug labs in Vice City one by one.","Once enough labs are gone, the chain's final mission completes and the trophy pops.","Tyrone doesn't count toward the Strangers & Freaks trophy."]},
+"andy":{"tr":"Finish Andy's mission chain.","when":"In Chapter 3, Andy calls and sends you an address in Belville.","st":["The chain is played as Lucia only; go to the address in Belville.","There are 5 missions, and the first has three parts. After each one, wait for Andy's call about the next.","The trophy pops when the fifth and final mission is complete.","Andy doesn't count toward the Strangers & Freaks trophy."],"cl":["Climbing the Cellerichain (3 parts)","{x|Pay the Cellerica Fee}","{x|Peach!}","{x|Read the Label}","{x|Puff Puff Pass}"]},
+"kenton":{"tr":"Finish Kenton's mission chain.","when":"The chain starts in Chapter 1; the final mission opens in Chapter 3 or later.","prep":["Metal detector (from Kenton's missions)"],"st":["In Chapter 1, Kenton hires you to recover treasure from the wrecks around Key Lento; search the dive spots with the metal detector.","Kenton then disappears for a while and comes back in Chapter 2 or 3. If you call Brian as Jason in Chapter 2, he may come back sooner.","The chain's final mission ({x|Maritime Dispute}) triggers once the story reaches Chapter 3 or later; the trophy pops when it's done."],"tip":["The 100% list wants 5 of Kenton's 7 sets and all 33 underwater discoveries, so do the dives thoroughly."]},
+"blitz":{"tr":"Rob an armored truck and get away.","when":"From Chapter 3 on; it also comes naturally in Chapter 4.","prep":["Sticky bomb (Yasmani's shop)"],"st":["Easy way: the big vault heists you do after the optional That's Where The Money Is… mission in Chapter 4 unlock this trophy too.","Early way: cut off an armored truck near a bank.","Stick a sticky bomb on its back door, detonate it and grab the cash.","Leave the red search zone or drive into a Pay 'n' Spray; the trophy pops once you get away."]},
+"bank":{"tr":"Complete a main story mission in Chapter 3.","st":["Pops automatically when you finish {m3|The Cartel Heist} in Chapter 3.","Can't be missed."]},
+"ch3":{"tr":"Complete Chapter 3.","st":["Finish all of Chapter 3's main missions.","The trophy pops after the first two missions of Chapter 4 ({m4|Ocean Beach} and {m4|Another Life}).","Can't be missed."],"warn":["When Race Against Yago appears in Chapter 3, do it right away; it's a timed mission and can put Strangers & Freaks at risk."]},
+"vaults":{"tr":"Rob 5 bank vaults and get away.","when":"Chapter 4, after the optional That's Where The Money Is… mission.","prep":["$10,000 to pay Yasmani","A fast motorbike","Your partner with you (to carry the bags)"],"st":["First finish Yasmani's That's Where The Money Is… mission.","Pay Yasmani $10,000; he gives you tips on security vans.","Follow a van to its bank and get in while the vault is open.","Hold D-pad Right to hand the money bags to your partner.","Escape on a fast motorbike. The trophy pops once you've robbed 5 vaults and got away."],"tip":["There are 8 big bank vaults in total, and 100% needs all 8. Each one brings in up to $205,000, which also speeds up Little Boxes, Treat Yo Self and Dime on the Dollar.","Hot Together and A Classic Blitz Play usually come naturally during these heists."],"cnt":"Vaults robbed"},
+"sf":{"tr":"Finish the mission chains of 8 different side characters.","when":"The chains that count open between Chapters 1 and 4; the last one in Chapter 4.","st":["Not every side character counts. According to PowerPyx, the 8 chains that do are in the list below; finish them all.","Most side missions come by phone: after finishing one, you may have to wait for the character's call about the next, which can take a few in-game days. Progress the story while you wait.","Chains that aren't marked as timed or missable stay open after the story ends.","The game has no counter for this trophy: check the PS5 trophy progress percentage before and after a chain's final mission.","These don't count: Andy, Billy, Tyrone, Moses, Yasmani, Shirley, Cal, Eddie and Shayna."],"warn":["Race Against Yago (Chapter 3) is timed and missable. If you skip it, Yago's later missions may lock and this trophy is at risk. Do the pink, hourglass Limited Time mission as soon as it appears; at the meeting, pick the Freeway Run race."],"cl":[{"t":"Kirk","d":"Starts in Chapter 1 and ends in Chapter 2. Read a Skunk Ape flyer, then call Kirk. 3 missions: the first and last are night-only, and the last is Lucia-only."},{"t":"Dr. Merle (No Flushers)","d":"Can open in any chapter. 1 mission: The Final Flush (Meet at Frank's Waffles on the map)."},{"t":"Freddie","d":"Can open in any chapter. 1 mission: Retest Freddie's Defenses."},{"t":"Kyle","d":"Chapter 2. Starts with the flyer outside the Starlet Motel reception in Kelly County. 3 missions; the last one arrives in Chapter 3."},{"t":"Alvan","d":"Chapter 2. 2 missions: Gellhorn's Missing Tourists and {x|Missing Person}."},{"t":"Yago","d":"Chapter 3, starts with a text message. 4 missions; two are Jason-only and the third (Race Against Yago) is timed."},{"t":"Papa Audacity","d":"Chapter 3. 6 missions, starting with The Unknown Stuntman."},{"t":"Pilot Pete","d":"Chapter 4, starts by phone; Jason only. 5 missions; the deliveries are timed and each pays $20,000 if every package arrives on time."}]},
+"ch4-a":{"tr":"Complete a main story mission in Chapter 4.","st":["Pops automatically when you finish the {m4|Child's Play} mission in Chapter 4.","Can't be missed."]},
+"ch4-b":{"tr":"Complete a main story mission in Chapter 4.","st":["Pops automatically when you finish the {m4|Headliners} mission in Chapter 4.","Can't be missed."]},
+"ch4-c":{"tr":"Complete a main story mission in Chapter 4.","st":["Pops automatically when you finish the {m4|VCIA Takedown} mission in Chapter 4.","Can't be missed."]},
+"ch4":{"tr":"Complete Chapter 4.","st":["Finish all of Chapter 4's main missions; the trophy pops after the chapter's final mission.","Can't be missed."],"warn":["Before Chapter 4's final mission, make a manual save in a separate slot."]},
+"ch5-a":{"tr":"Complete a main story mission in Chapter 5.","st":["Pops automatically when you finish the {m5|Operation Savage Glory} mission in Chapter 5.","Can't be missed."]},
+"final":{"tr":"Complete the story's final mission.","st":["Pops automatically when you finish the last main mission.","Free roam carries on after the story; that's also when the 100% list appears."],"warn":["Before starting the finale, finish the character-specific tasks: the Andy chain and {t|lucia-pdl} as Lucia; Bret, Tyrone and Pilot Pete as Jason; Personal Best, Hot Together and Retail Therapy with both. {s5|According to some guides, the ending may limit which character you can play as.}","Make a manual save in a separate slot before the finale."]},
+"longroad":{"tr":"Reach 100% completion.","when":"After the story; the list opens in the Progress > Stats > 100% Completion menu.","st":["The 100% list appears once the story ends, but everything you do during the story counts.","There are 35 items: 12 story and task items, 20 exploration and activity items, and 3 Discovery (scanning) items.","No item can be missed; all of them can be done in free roam after the story.","The list is forgiving, roughly 60% of the game: most items ask for only part of the total.","Finish the ones that need everything first: 22 bank jobs, 7 Payday Loans, 8 vaults, 39 gang operations, 33 underwater discoveries, 42 shooting range golds, 42 drone races and Bret's 15 decks.","Use the 100% list tab to keep track."]},
+"plat":{"tr":"Earn all of the other 54 trophies.","when":"Once the other 54 trophies are done.","st":["Pops automatically the moment you unlock the other 54 trophies.","Here too, it ticks itself once you've checked off all the others."]}
+},
+SECT:[{"t":"Anytime","d":"Not tied to a specific mission; you can work on these in free roam at any time. Finishing most of them in one go after the story is usually more efficient."},{"t":"Chapter 1"},{"t":"Chapter 2"},{"t":"Chapter 3"},{"t":"Chapter 4"},{"t":"Chapter 5"},{"t":"Post-story","d":"The final two trophies, wrapped up after the story ends."}],
+PCT:{"storyDone":"Completes automatically when you pick “Done” above or check off the final trophy.",
+"optional":"Do them as they come up. Moses and Randy deliveries, synthetic labs, meditations, Cal's fishing missions and Strangers & Freaks all count.",
+"gangOps":"Grab every key valuable at each location; hover over the map icon to see how many are left.",
+"bankJobs":"At the small banks, take both the cash drawer and the vault. Opens after the {m3|Credit Check} mission in Chapter 3.",
+"payday":"Threaten the teller, take the cash, then rob the safe in the back room.",
+"smash":"Don't settle for the display cases; rob the safe in the back room too. Pawn shops open in Chapter 2, jewelry stores in Chapter 3.",
+"stickups":"50 different convenience stores, fast food joints or liquor stores. Do them on the way during the story.",
+"narc":"Sell what you get from gang operations and Cocaine Flamingos to a Fence.",
+"jewel":"Sell the jewelry from jewelry store robberies.",
+"bills":"Fills up naturally with bank robberies. Same counter as the Dime on the Dollar trophy.",
+"vaults":"Big banks only, after Chapter 4. Take your partner along to carry the bags.",
+"vehFenced":"Randy's wish list jobs alone almost cover it.",
+"kenton":"Treasure dives around Key Lento. Finish all 7 for the underwater discoveries.",
+"cards":"Same counter as the Don't Touch My Deck trophy.",
+"wainkLoc":"Same counter as the You WAiNKer! trophy.",
+"underwater":"Part of the Kenton chain; all of them are needed.",
+"mags":"27 magazines, books and comics plus 7 Book Swaps. Some are inside mission buildings; 30 of the 34 are enough.",
+"medit":"Checked off from the list on the Positive Mental Attitude page; the trophy wants all 18.",
+"flamingo":"Shoot the ones with black-and-white beaks; the yellow-beaked ones are just decorations.",
+"playlists":"Scan the posters with WAiNK.",
+"styles":"Scan the tattoo magazines; most luxury watches are in gang operations.",
+"races":"Same counter as the Earn Cash, Not Kudos trophy.",
+"raceGold":"Pick the easiest 10.",
+"shoot":"Same counter as The Shootist trophy. Buy the $5 Waiver Pass at each range first.",
+"videogames":"Starting each game and quitting is enough; one of them is in the arcades.",
+"pool":"In bars, taverns and cafés.",
+"minigolf":"King Gator, Frontier Adventure Golf or Dino Golf Challenge; the big golf courses don't count.",
+"hoops":"Score at 90 different hoops; the same hoop doesn't count twice.",
+"droneTT":"Beat par in the first two races; finishing the third is enough.",
+"stunts":"Same counter as the Cunning Stunts trophy.",
+"chal":"Same counter as the One Last Thing trophy.",
+"decks":"Jason only. Takes a bit of hunting.",
+"vehBase":"Scan traffic with WAiNK. Special standout vehicles don't count; boats and planes do.",
+"weapons":"Picking up each weapon once is enough. Ammu-Nations marked Expanded sell them all.",
+"animals":"Study them with binoculars; no need to hunt. Every dog and cat breed counts separately."},
+FACTS:[["Difficulty","4/10"],
+["Time to platinum","~200 hours"],
+["Story","60–80 hours"],
+["Online trophies","None"],
+["Missable","0, but 2 risks"],
+["Playthroughs","1"]],
+RULES:[["Don't enter cheat codes","Entering a cheat disables trophies and saving for that session. Never use cheats on the save you're hunting trophies on."],
+["Make manual saves a habit","There are 15 manual slots and 1 autosave; manual saving unlocks after Brian's first mission in Chapter 1. Save to a separate slot at the start and end of every chapter, and before hourglass (timed) missions and the finale."],
+["No mission replays or medals","Main missions have no gold medals or replays, so play the story at your own pace."],
+["Turn on notifications","Turn on HUD notifications and Criminal Profile notifications in the settings; it makes keeping track of counters easier."],
+["Difficulty doesn't matter","The difficulty setting doesn't affect trophies, and there are no online trophies."]],
+RISKS:[["Race Against Yago (Chapter 3)","Timed and missable. If you skip it, Yago's later missions may lock and {t|sf} is at risk. Do the pink, hourglass Limited Time mission as soon as it appears; at the meeting, pick Freeway Run."],
+["Balcony meditation (Chapter 1)","It's debated whether {t|pma} needs it. According to PowerPyx, if you miss it, Learn to Meditate Together appears instead; still, do it as a precaution: the morning after the {m1|Down to Earth} mission, talk to Lucia in the kitchen and follow her to the balcony."],
+["Character-specific tasks, before the finale","Lucia: the Andy chain and {t|lucia-pdl}. Jason: Bret, Tyrone and Pilot Pete. Both: {t|personal}, {t|hot}, {t|retail} and the meditations. {s5|According to some guides, the ending may limit which character you can play as.}"],
+["Saving money in Chapter 1","{s1|The cash in your pocket is taken away by the story at the end of Chapter 1.} According to guides, money in Family Savings is kept, so deposit whatever you want to keep there."],
+["Criminal Profile","Reaching Irredeemable is permanent for that character. It doesn't block any trophy, but the police open fire on sight."]],
+STEPS:[{"t":"The story and things on the way","time":"60–80 hours","d":"While playing the story, do the optional missions that come up (100% needs 100 of them), scan vehicles and locations with WAiNK, study animals with binoculars and collect cards. Finish side chains as they open. Tap a trophy name to jump to that trophy's page.","g":[{"ch":1,"it":["After {m1|Feng Shui}, win Cal's fishing competition: {t|baited}","Start Kirk's chain ({t|sf}; the first mission is at night)","Start Kenton's dives","Do the balcony meditation (a precaution for {t|pma})","Don't hoard cash; deposit what you want to keep in Family Savings","Save to a separate slot at the end of the chapter"]},{"ch":2,"it":["After {m2|Coffee Break}: {t|hot} and {t|personal}","Bret's chain (Jason): {t|fair}","Billy's chain: {t|lone}","After meeting Moses: {t|spot}","After {m2|Daily Driver}, start buying garages: {t|boxes}","Kingpin Bowling operation: {t|bowling}","Kyle and Alvan chains ({t|sf})"]},{"ch":3,"it":["Do Race Against Yago as soon as it appears (timed)","After {m3|Yasmani's Jewelry Jobs}: {t|sneak} and {t|retail}","After {m3|Credit Check}: start {t|dime}, then {t|lucia-pdl} (Lucia, alone)","After {m3|Clonin' Keys, Makin' GS}: {t|capital} and Randy's chain ({t|supply})","After {m3|Here, Kitty Kitty}: Tyrone's chain ({t|spin}, Jason)","Andy's chain (Lucia): {t|andy}","Kenton's final mission: {t|kenton}","Yago and Papa Audacity chains ({t|sf})"]},{"ch":4,"it":["After That's Where The Money Is…, vault heists: {t|vaults} and {t|blitz}; for 100%, do all 8 vaults","Pilot Pete's chain (Jason): the last chain for {t|sf}","Save before Chapter 4's final mission"]},{"ch":5,"it":["Are the character-specific tasks done before the finale? Check the risk list above","Save to a separate slot before the finale, then finish the story"]}]},
+{"t":"The post-story 100% list","time":"~100 hours","d":"The list opens in-game under Progress > Stats > 100% Completion; track it in the 100% list tab.","it":["First the ones that need everything: 8 vaults, 39 gang operations, 22 bank jobs, 7 Payday Loans, 33 underwater discoveries, 42 shooting range golds, 42 drone races and Bret's 15 decks","Then the partial ones: 200 vehicle scans, 100 animals, 15 card sets, 300 stunts, 70 challenges and the rest","Most trophies come naturally along the way: {t|stunts}, {t|shootist}, {t|topfun}, {t|races}, {t|waink}, {t|whip}, {t|deck}, {t|challenges} and {t|pma}"]},
+{"t":"Strangers & Freaks and cleanup","time":"~10 hours","d":"Pick up any one-off trophies you're still missing.","it":["{t|sf}: are all 8 chains done? Check the trophy's progress percentage","One-offs: {t|catchme}, {t|tank}, {t|beginning}, {t|tenpin}, {t|truth}, {t|gunslinger}, {t|arcade}, {t|master} and {t|goodtime}","Once {t|longroad} pops, the platinum unlocks automatically: {t|plat}"]}]};
+const TRD={FACTS,RULES,RISKS,STEPS};
+
+/* ---------- durum ---------- */
+const KEY='gta6plat:v1',UIKEY='gta6plat:ui';
+const MIG={badluck:'lucia-pdl',rehab:'andy',boat:'kenton',family:'ch4-a',dwnfall:'ch4-b',hijacked:'ch4-c',snow:'ch5-a'};
+const def=()=>({v:2,t:0,ch:1,all:false,got:{},rev:{},n:{},ck:{}});
+function fix(o){
+  const s=Object.assign(def(),o||{});
+  ['got','rev'].forEach(f=>{const src=s[f]||{},out={};Object.keys(src).forEach(k=>{if(src[k])out[MIG[k]||k]=1});s[f]=out});
+  s.n=s.n||{};s.ck=s.ck||{};s.v=2;return s;
+}
+let S=def();
+const UI={tab:'',lang:'',f:{s:'all',g:'all',c:'all'}};
+try{const r=localStorage.getItem(KEY);if(r)S=fix(JSON.parse(r))}catch(e){}
+try{const r=localStorage.getItem(UIKEY);if(r){const u=JSON.parse(r);if(u.tab)UI.tab=u.tab;if(u.lang==='tr'||u.lang==='en')UI.lang=u.lang;if(u.f)Object.assign(UI.f,u.f)}}catch(e){}
+LANG=UI.lang||(/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'tr':'en');L=L10N[LANG];
+let syncState='local';
+let Q='',cur='',lastDetail='';const sess=new Set();
+const TI={};T.forEach(t=>TI[t.id]=t);
+const PI={};PCT.forEach(g=>g.it.forEach(it=>PI[it.k]=it));
+
+/* ---------- dil ---------- */
+/* Türkçe metinler $tr'de saklanır; dil değişince kupa, bölüm ve %100 nesnelerindeki metin alanları yerinde değiştirilir. */
+const TF=['tr','when','prep','st','loc','tip','warn'];
+T.forEach(t=>{const o={};TF.forEach(f=>{if(t[f]!==undefined)o[f]=t[f]});if(t.cnt)o.cnt=t.cnt.lab;if(t.cl)o.cl=t.cl.it;if(t.who)o.who=t.who;t.$tr=o});
+SECT.forEach(x=>x.$tr={t:x.t,d:x.d});
+PCT.forEach(g=>{g.$tr=g.t;g.it.forEach(it=>it.$tr={t:it.t,tip:it.tip})});
+function applyLang(){
+  const en=LANG==='en';
+  T.forEach(t=>{const o=t.$tr,x=en?EN.T[t.id]:o;TF.forEach(f=>{if(f in o)t[f]=x[f]});if(t.cnt)t.cnt.lab=x.cnt;if(t.cl)t.cl.it=x.cl;if(o.who)t.who=L.who[o.who]||o.who});
+  SECT.forEach((x,i)=>{const y=en?EN.SECT[i]:x.$tr;x.t=y.t;x.d=y.d});
+  PCT.forEach(g=>{g.t=en?g.en:g.$tr;g.it.forEach(it=>{it.t=en?it.en:it.$tr.t;it.tip=en?EN.PCT[it.k]:it.$tr.tip})});
+}
+applyLang();
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n).toLocaleString(L.locale);
+const val=(n,m)=>m?'$'+num(n):num(n);
+const sid=k=>k.replace(/[^\w]/g,'_');
+const norm=s=>String(s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const isGot=t=>t.id==='plat'?T.every(x=>x.id==='plat'||S.got[x.id]):!!S.got[t.id];
+const isOpen=t=>S.all||isGot(t)||!!S.rev[t.id];
+const chOK=t=>!!t.sc&&t.sc<9&&S.ch>t.sc;
+const nameOK=t=>!t.ns||isOpen(t)||chOK(t);
+const descOK=t=>!t.ds||isOpen(t)||chOK(t);
+const hasSp=t=>!!(t.ns||t.ds)||/\{[msx]\d?\|/.test(JSON.stringify([t.when,t.prep,t.st,t.loc,t.tip,t.warn,t.cl]));
+const chLabel=c=>c===0?L.chAny:c===6?L.chPost:'Chapter '+c;
+const tName=t=>nameOK(t)?esc(t.n):IC.lock+L.hiddenTrophy;
+
+function clKeys(t){const c=t.cl,ks=[];c.it.forEach((it,i)=>{const s=typeof it==='object'&&it.s;if(s&&s.length>1)s.forEach((_,j)=>ks.push(c.k+':'+i+':'+j));else ks.push(c.k+':'+i)});return ks}
+const clDone=t=>clKeys(t).filter(k=>S.ck[k]).length;
+
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}queueRemote()}
+function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}}
+
+/* {m3|…} görev adı, {s1|…} hikâye, {x|…} sürpriz, {t|id} kupa bağlantısı */
+function fmt(str,id,open){
+  let i=0;
+  return esc(str).replace(/\{([msxt])(\d?)\|([^{}]+)\}/g,(m,k,c,x)=>{
+    const key=id+'.'+(i++);
+    if(k==='t'){const t=TI[x];if(!t)return x;return nameOK(t)?`<a class="tl" href="#kupa-${t.id}">${esc(t.n)}</a>`:`<a class="sp" href="#kupa-${t.id}" aria-label="${L.openHidden}">${IC.lock}<span>${L.hiddenTrophy}</span></a>`}
+    const n=+c||0;
+    if(S.all||open||sess.has(key)||(k!=='x'&&n&&S.ch>n))return '<span class="spo">'+x+'</span>';
+    const lab=k==='m'?L.pillM(n):k==='s'?L.pillS(n):L.pillX;
+    return `<button type="button" class="sp" id="p-${sid(key)}" data-act="pill" data-k="${key}" aria-label="${L.reveal(lab)}">${IC.lock}<span>${lab}</span></button>`;
+  });
+}
+
+function counterHTML(k,to,step,m,ctx,lab,of){
+  const v=S.n[k]||0,p=Math.min(100,v/to*100);
+  return `<div class="meter${v>=to?' full':''}"><div class="mtop"><span>${esc(lab||L.counter)}</span><b>${val(v,m)} / ${val(to,m)}${of&&of!==to?' <small>('+L.total(val(of,m))+')</small>':''}</b></div>${ctrHTML(k,step,m,ctx,lab)}<div class="bar"><i style="width:${p}%"></i></div></div>`;
+}
+function ctrHTML(k,step,m,ctx,lab){
+  const v=S.n[k]||0;
+  return `<div class="ctr"><button type="button" id="${ctx}-d" data-act="dec" data-k="${k}" data-step="${step}" aria-label="${esc(L.dec(lab,val(step,m)))}">−</button><input id="${ctx}-i" type="number" inputmode="numeric" min="0" step="${step}" data-act="set" data-k="${k}" value="${v}" aria-label="${esc(lab)}"><button type="button" id="${ctx}-u" data-act="inc" data-k="${k}" data-step="${step}" aria-label="${esc(L.inc(lab,val(step,m)))}">+</button></div>`;
+}
+function ckHTML(k,label,dis,tid){
+  const on=!!S.ck[k]||dis===true,s=sid(k);
+  return `<li><button type="button" class="ckb" id="k-${s}" data-act="ck" data-k="${k}"${tid?' data-id="'+tid+'"':''} aria-pressed="${on}" aria-labelledby="kt-${s}"${dis?' disabled':''}><i>${IC.check}</i></button><span class="ckt" id="kt-${s}">${label}</span></li>`;
+}
+function clHTML(t,open){
+  const c=t.cl;
+  return '<ul class="cl">'+c.it.map((it,i)=>{
+    const o=typeof it==='string'?{t:it}:it,base=c.k+':'+i;
+    const title=fmt(o.t,t.id+'c'+i,open),desc=o.d?`<span class="cid">${fmt(o.d,t.id+'e'+i,open)}</span>`:'';
+    if(!o.s)return ckHTML(base,(o.d?'<b>'+title+'</b>':title)+desc,false,t.id);
+    return `<li class="ci"><b>${title}</b>${desc}<div class="slots" role="group" aria-label="${esc(o.t)}">${o.s.map((s,j)=>{const k=o.s.length>1?base+':'+j:base,on=!!S.ck[k];return `<button type="button" class="slot" id="k-${sid(k)}" data-act="ck" data-k="${k}" data-id="${t.id}" aria-pressed="${on}">${on?IC.check:''}${esc(s)}</button>`}).join('')}</div></li>`;
+  }).join('')+'</ul>';
+}
+
+/* ---------- kupa listesi ---------- */
+function tagsHTML(t){
+  const tags=[];
+  if(t.who)tags.push(`<span class="tag">${esc(t.who)}</span>`);
+  if(t.cnt){const v=S.n[t.cnt.k]||0;tags.push(`<span class="tag">${val(v,t.cnt.m)}/${val(t.cnt.to,t.cnt.m)}</span>`)}
+  if(t.cl)tags.push(`<span class="tag">${clDone(t)}/${clKeys(t).length}</span>`);
+  if(t.warn)tags.push(`<span class="tag w">${IC.warn}${L.caution}</span>`);
+  return tags.length?'<span class="tags">'+tags.join('')+'</span>':'';
+}
+function tHTML(t){
+  const got=isGot(t);
+  const nm=nameOK(t)?`<span class="nm">${esc(t.n)}</span>`:`<span class="nm redact">${IC.lock}${L.nameSp}</span>`;
+  const earn=t.id==='plat'?`<span class="earn auto" title="${L.platAuto}"><span class="ring">${IC.check}</span></span>`
+   :`<button type="button" class="earn" id="e-${t.id}" data-act="earn" data-id="${t.id}" aria-pressed="${got}" aria-label="${got?L.unmark:L.mark}"><span class="ring">${IC.check}</span></button>`;
+  return `<li class="tr${got?' got':''}" id="t-${t.id}"><div class="row"><button type="button" class="tog" id="o-${t.id}" data-act="go" data-id="${t.id}"><span class="medal m${t.g}" role="img" aria-label="${L.medal(L.GR[t.g])}">${IC.cup}</span><span class="tt">${nm}<span class="sum">${esc(t.tr)}</span>${tagsHTML(t)}</span>${IC.next}</button>${earn}</div></li>`;
+}
+function passes(t){
+  const f=UI.f,got=isGot(t);
+  if(f.g!=='all'&&t.g!==f.g)return false;
+  if(f.c==='giz'){if(!t.h)return false}else if(f.c!=='all'&&t.c!==f.c)return false;
+  if(f.s==='left'&&got)return false;
+  if(f.s==='done'&&!got)return false;
+  if(f.s==='now'&&(got||t.ch>S.ch))return false;
+  if(Q){const hay=norm([nameOK(t)?t.n:'',t.tr,descOK(t)?t.d:'',t.who||'',L.CAT[t.c],L.GR[t.g]].join(' '));if(!hay.includes(Q))return false}
+  return true;
+}
+const FS=()=>[['s',[['all',L.fAll],['left',L.fLeft],['now',L.fNow],['done',L.fDone]],L.fStatus],['g',[['all',L.fAll],['P',L.GR.P],['G',L.GR.G],['S',L.GR.S],['B',L.GR.B]],L.fTrophy],['c',[['all',L.fAll],['hik',L.CAT.hik],['yan',L.CAT.yan],['akt',L.CAT.akt],['kes',L.CAT.kes],['suc',L.CAT.suc],['gen',L.CAT.gen],['giz',L.fHidden]],L.fType]];
+function renderFilters(){
+  FS().forEach(([f,opts,lab])=>{$('#f'+f).innerHTML=`<span>${lab}</span>`+opts.map(([v,l])=>`<button type="button" class="chip" id="f-${f}-${v}" data-act="f" data-f="${f}" data-v="${v}" aria-pressed="${UI.f[f]===v}">${l}</button>`).join('')});
+}
+function renderTrophies(){
+  let html='',shown=0;
+  for(const s of SECT){
+    const all=T.filter(t=>t.ch===s.ch),vis=all.filter(passes);
+    if(!vis.length)continue;shown+=vis.length;
+    const done=all.filter(isGot).length,here=s.ch===S.ch,ahead=s.ch>S.ch&&s.ch<6;
+    const note=s.d||(ahead?L.ahead:'');
+    html+=`<section class="sec" aria-labelledby="h-${s.ch}"><header class="sh"><h2 id="h-${s.ch}">${s.t}</h2><span class="cnt">${done}/${all.length}</span>${here?'<span class="you">'+L.youHere+'</span>':''}</header>${note?'<p class="sd">'+note+'</p>':''}<ol class="list">${vis.map(tHTML).join('')}</ol></section>`;
+  }
+  $('#tlist').innerHTML=shown?html:'<p class="empty">'+L.empty+'</p>';
+  const filtered=Q||UI.f.s!=='all'||UI.f.g!=='all'||UI.f.c!=='all';
+  $('#res').innerHTML=filtered?`<span>${L.showing(shown)}</span><button type="button" class="link" data-act="clearf">${L.clearF}</button>`:'';
+}
+
+/* ---------- kupa sayfası ---------- */
+function renderDetail(){
+  const t=TI[cur];if(!t)return;
+  const id=t.id,open=isOpen(t),got=isGot(t),idx=T.indexOf(t);
+  const sibs=T.filter(x=>x.ch===t.ch);
+  const strip=sibs.map(x=>`<a class="dchip${isGot(x)?' got':''}" href="#kupa-${x.id}"${x===t?' aria-current="page"':''}><i class="dot m${x.g}"></i>${tName(x)}${isGot(x)?IC.check:''}</a>`).join('');
+  const prev=T[idx-1],next=T[idx+1];
+  const tags=[`<span class="tag">${L.GR[t.g]}</span>`,`<span class="tag">${L.CAT[t.c]}</span>`,`<span class="tag">${chLabel(t.ch)}</span>`];
+  if(t.who)tags.push(`<span class="tag">${esc(t.who)}</span>`);
+  if(t.h)tags.push(`<span class="tag h">${L.psnHidden}</span>`);
+  const title=nameOK(t)?`<h2 id="dTitle" tabindex="-1">${esc(t.n)}</h2>`:`<h2 id="dTitle" tabindex="-1" class="redact">${IC.lock}${L.nameSp}</h2>`;
+  const earn=t.id==='plat'?`<button type="button" class="earnbig" disabled aria-pressed="${got}">${got?IC.check+L.earned:L.platWait}</button>`
+   :`<button type="button" class="earnbig" id="eb-${id}" data-act="earn" data-id="${id}" aria-pressed="${got}">${got?IC.check+L.earnedUndo:L.markBig}</button>`;
+  let h=`<div class="dnav"><a class="back" href="#kupalar">${IC.prev}${L.back}</a><span class="pos">${L.pos(idx+1,T.length)}</span></div>`;
+  h+=`<div class="dstrip"><p>${L.sibs(chLabel(t.ch))}</p><div class="chips" id="dchips">${strip}</div></div>`;
+  h+=`<header class="dh"><span class="medal m${t.g}" role="img" aria-label="${L.medal(L.GR[t.g])}">${IC.cup}</span><div>${title}<p class="dsum">${esc(t.tr)}</p></div></header>`;
+  h+=`<p class="dtags">${tags.join('')}</p>${earn}`;
+  h+=descOK(t)?`<p class="od">${L.od}: <span lang="en">“${esc(t.d)}”</span></p>`:`<p class="od"><button type="button" class="sp" data-act="rev" data-id="${id}">${IC.lock}<span>${L.odSp}</span></button></p>`;
+  const when=t.when||(t.c==='hik'?L.storyWhen(chLabel(t.ch)):'');
+  if(when)h+=`<section class="dsec"><h3>${L.hWhen}</h3><p>${fmt(when,id+'w',open)}</p></section>`;
+  if(t.prep)h+=`<section class="dsec"><h3>${L.hPrep}</h3><ul class="prep">${t.prep.map((s,i)=>'<li>'+fmt(s,id+'r'+i,open)+'</li>').join('')}</ul></section>`;
+  h+=`<section class="dsec"><h3>${L.hSteps}</h3><ol class="steps">${t.st.map((s,i)=>'<li>'+fmt(s,id+'s'+i,open)+'</li>').join('')}</ol></section>`;
+  if(t.loc)h+=`<section class="dsec"><h3>${L.hLoc}</h3><ul class="loc">${t.loc.map((s,i)=>'<li>'+fmt(s,id+'l'+i,open)+'</li>').join('')}</ul></section>`;
+  if(t.cnt||t.cl){
+    let tr='';
+    if(t.cnt){const c=t.cnt;tr+=counterHTML(c.k,c.to,c.step||1,c.m,'c-'+id,c.lab,c.of)}
+    if(t.cl)tr+=`<p class="fine">${L.checked(clDone(t),clKeys(t).length)}</p>`+clHTML(t,open);
+    h+=`<section class="dsec"><h3>${L.hTrack}</h3>${tr}</section>`;
+  }
+  if(t.warn)h+=`<section class="dsec"><h3>${L.hWarn}</h3>${t.warn.map((s,i)=>`<div class="note warn">${IC.warn}<p>${fmt(s,id+'x'+i,open)}</p></div>`).join('')}</section>`;
+  if(t.tip)h+=`<section class="dsec"><h3>${L.hTips}</h3>${t.tip.map((s,i)=>`<div class="note tip"><p>${fmt(s,id+'p'+i,open)}</p></div>`).join('')}</section>`;
+  if(t.rel||t.p){
+    const rel=(t.rel||[]).map(r=>{const x=TI[r];return x?`<a class="dchip${isGot(x)?' got':''}" href="#kupa-${x.id}"><i class="dot m${x.g}"></i>${tName(x)}</a>`:''}).join('');
+    const pc=(t.p||[]).map(k=>{const it=PI[k];if(!it)return '';const ok=itOK(it);const v=it.b?(ok?L.done:L.pending):val(S.n[k]||0,it.m)+'/'+val(it.req,it.m);return `<a class="dchip${ok?' got':''}" href="#yuzde-yuz">${L.pctPre}${esc(it.t)} ${v}</a>`}).join('');
+    h+=`<section class="dsec"><h3>${L.hRel}</h3><div class="rel">${rel}${pc}</div></section>`;
+  }
+  if(hasSp(t)&&!S.all&&!got)h+=S.rev[id]?`<button type="button" class="link" data-act="unrev" data-id="${id}">${L.rehide}</button>`:`<button type="button" class="ghost" id="r-${id}" data-act="rev" data-id="${id}">${IC.eye}${L.revealAll}</button>`;
+  const pnA=(x,cls,lab)=>x?`<a class="${cls}" href="#kupa-${x.id}">${lab}<b>${tName(x)}</b></a>`:'<span></span>';
+  h+=`<nav class="pn" aria-label="${L.pnAria}">${pnA(prev,'pv2',L.prevT)}${pnA(next,'nx',L.nextT)}</nav>`;
+  $('#detail').innerHTML=h;
+}
+
+/* ---------- yol haritası ---------- */
+function renderRoad(){
+  const D=LANG==='en'?EN:TRD;
+  const facts=D.FACTS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const rules=D.RULES.map(([a,b],i)=>`<li><b>${a}.</b> ${fmt(b,'ru'+i,false)}</li>`).join('');
+  const risks=D.RISKS.map(([a,b],i)=>`<li class="risk">${IC.warn}<div><b>${a}</b><p>${fmt(b,'rk'+i,false)}</p></div></li>`).join('');
+  const steps=D.STEPS.map((s,si)=>{
+    let inner='';
+    if(s.g)inner=s.g.map((g,gi)=>{
+      const keys=g.it.map((_,ii)=>'r:'+si+':'+gi+':'+ii),c=keys.filter(k=>S.ck[k]).length,here=g.ch===S.ch;
+      return `<div class="grp${here?' here':''}"><h5>Chapter ${g.ch} <span class="gc">${c}/${g.it.length}</span>${here?'<span class="you">'+L.youHere+'</span>':''}</h5><ul class="cl">${g.it.map((x,ii)=>ckHTML(keys[ii],fmt(x,'rd'+si+gi+'_'+ii,false))).join('')}</ul></div>`;
+    }).join('');
+    else inner=`<ul class="cl">${s.it.map((x,ii)=>ckHTML('r:'+si+':'+ii,fmt(x,'rd'+si+'_'+ii,false))).join('')}</ul>`;
+    return `<div class="step"><div class="sth"><span class="no" aria-hidden="true">${si+1}</span><div><h4><span class="vh">${L.stepN(si+1)}</span>${s.t}</h4><span class="time">${s.time}</span></div></div><p>${fmt(s.d,'sd'+si,false)}</p>${inner}</div>`;
+  }).join('');
+  $('#road').innerHTML=`<h2 class="vt">${L.roadTitle}</h2><p class="lede">${L.roadLede}</p><dl class="facts">${facts}</dl><h3>${L.rules}</h3><ul class="rules">${rules}</ul><h3>${L.risks}</h3><ul class="risks">${risks}</ul><h3>${L.steps}</h3>${steps}`;
+}
+
+/* ---------- %100 ---------- */
+const autoStory=()=>S.ch===6||!!S.got.final;
+function itOK(it){return it.b?(!!S.ck['p:'+it.k]||(it.k==='storyDone'&&autoStory())):(S.n[it.k]||0)>=it.req}
+function pctState(){let d=0,t=0;PCT.forEach(g=>g.it.forEach(it=>{t++;if(itOK(it))d++}));return [d,t]}
+function renderPct(){
+  let html='';
+  PCT.forEach(g=>{
+    const ok=g.it.filter(itOK).length;
+    const rows=g.it.map(it=>{
+      const good=itOK(it);let ctl,vv;
+      if(it.b){const auto=it.k==='storyDone'&&autoStory();ctl=`<ul class="cl">${ckHTML('p:'+it.k,auto?L.autoDone:L.markDone,auto||undefined)}</ul>`;vv=good?L.Done:L.Pending}
+      else{const v=S.n[it.k]||0;vv=val(v,it.m)+' / '+val(it.req,it.m)+(it.of&&it.of!==it.req?' <small>('+it.of+')</small>':'');
+        ctl=(it.lnk?`<p class="ptip"><a class="tl" href="#kupa-${it.lnk}">${L.openList}</a></p>`:ctrHTML(it.k,it.step||1,it.m,'q-'+it.k,it.t))+`<div class="bar"><i style="width:${Math.min(100,v/it.req*100)}%"></i></div>`}
+      return `<li class="pi${good?' ok full':''}"><div class="ph"><span class="pn2">${it.t}</span><span class="pv">${vv}</span></div>${LANG==='tr'?'<div class="pe" lang="en">'+esc(it.en)+'</div>':''}${ctl}<p class="ptip">${fmt(it.tip,'pt'+it.k,false)}</p></li>`;
+    }).join('');
+    html+=`<section class="sec"><header class="sh"><h2>${g.t}</h2><span class="cnt">${ok}/${g.it.length}</span></header>${LANG==='tr'?'<p class="sd" lang="en">'+esc(g.en)+'</p>':''}<ol class="plist">${rows}</ol></section>`;
+  });
+  $('#plist').innerHTML=html;
+  const [d,t]=pctState();
+  $('#pDone').textContent=d+'/'+t;$('#pBar').style.width=(d/t*100)+'%';
+}
+
+/* ---------- üst kısım ---------- */
+function renderTop(){
+  const got=T.filter(isGot).length,p=got/T.length,[d,tt]=pctState();
+  $('#hGot').textContent=got;$('#hp').textContent=L.hp(d,tt);
+  $('#hLab').textContent=got===T.length?L.platYours:L.earnedLab;
+  $('#sun').style.transform='translateY('+(34-92*p)+'px)';
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.ch));
+  const a=$('#allBtn');a.setAttribute('aria-pressed',S.all);a.innerHTML=(S.all?IC.eye:IC.eyeOff)+'<span>'+(S.all?L.spOn:L.spOff)+'</span>';
+}
+function renderAll(){
+  const ae=document.activeElement,fid=ae&&ae.id;
+  renderTop();renderRoad();renderTrophies();renderPct();if(cur)renderDetail();
+  if(fid&&document.activeElement!==ae){const el=document.getElementById(fid);if(el)el.focus({preventScroll:true})}
+}
+
+/* ---------- sekmeler ve kupa sayfaları ---------- */
+const VIEWS=['yol-haritasi','kupalar','yuzde-yuz'];
+const tabsTop=()=>Math.max(0,$('main').offsetTop-$('.tabs').offsetHeight);
+function toTabs(){const top=tabsTop();if(scrollY>top)scrollTo(0,top)}
+function route(){
+  let h=location.hash.slice(1),tab=h,det='';
+  if(h.startsWith('kupa-')&&TI[h.slice(5)]){det=h.slice(5);tab='kupalar'}
+  else if(!VIEWS.includes(h))h=tab=VIEWS.includes(UI.tab)?UI.tab:'yol-haritasi';
+  const prevCur=cur;cur=det;
+  VIEWS.forEach(v=>{$('#v-'+v).hidden=det?true:v!==h;const a=document.querySelector('.tabs a[href="#'+v+'"]');if(v===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#v-kupa').hidden=!det;
+  if(det){renderDetail();lastDetail=det;
+    scrollTo(0,tabsTop());
+    const ch=document.querySelector('#dchips [aria-current]');if(ch)ch.scrollIntoView({block:'nearest',inline:'center'});
+    const ti=$('#dTitle');if(ti)ti.focus({preventScroll:true});
+  }else{
+    if(UI.tab!==h){UI.tab=h;saveUI()}
+    if(h==='kupalar'&&prevCur){const row=document.getElementById('t-'+prevCur);if(row){row.scrollIntoView({block:'center'});const b=document.getElementById('o-'+prevCur);if(b)b.focus({preventScroll:true})}}
+  }
+}
+addEventListener('hashchange',()=>{const was=cur;route();if(!cur&&!was)toTabs()});
+
+/* ---------- dil düğmesi ve sabit metinler ---------- */
+function applyStatic(){
+  document.documentElement.lang=LANG;document.title=L.title;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);
+  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=L[e.dataset.ih]);
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.ia]));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.setAttribute('placeholder',L[e.dataset.ip]));
+  document.querySelectorAll('.src a').forEach((a,i)=>a.textContent=L.src[i]);
+  const b=$('#langBtn');b.textContent=L.otherCode;b.lang=L.other;b.title=L.switchTo;b.setAttribute('aria-label',L.switchTo);
+  setSync(syncState);
+}
+function setLang(l){LANG=l;L=L10N[l];UI.lang=l;saveUI();applyLang();applyStatic();renderFilters();renderAll()}
+
+/* ---------- ayarlar ---------- */
+function openSheet(){$('#sheet').hidden=false;$('#resetAsk').hidden=true;$('#closeBtn').focus()}
+function closeSheet(){$('#sheet').hidden=true;$('#gear').focus()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* ---------- olaylar ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;
+  const a=b.dataset.act,id=b.dataset.id,k=b.dataset.k;
+  if(a==='go'){location.hash='kupa-'+id;return}
+  if(a==='pill'){sess.add(k);renderAll();return}
+  if(a==='rev'){S.rev[id]=1;save();renderAll();return}
+  if(a==='unrev'){delete S.rev[id];save();renderAll();return}
+  if(a==='earn'){if(S.got[id])delete S.got[id];else S.got[id]=1;save();renderAll();return}
+  if(a==='inc'||a==='dec'){const st=+b.dataset.step||1;S.n[k]=Math.max(0,(S.n[k]||0)+(a==='inc'?st:-st));save();renderAll();return}
+  if(a==='ck'){if(S.ck[k])delete S.ck[k];else S.ck[k]=1;const t=TI[id];if(t&&t.cl&&t.cl.sync)S.n[t.cl.sync]=clDone(t);save();renderAll();return}
+  if(a==='ch'){S.ch=+b.dataset.v;save();renderAll();return}
+  if(a==='all'){S.all=!S.all;save();renderAll();return}
+  if(a==='f'){UI.f[b.dataset.f]=b.dataset.v;saveUI();renderFilters();renderTrophies();return}
+  if(a==='clearf'){UI.f={s:'all',g:'all',c:'all'};Q='';$('#q').value='';saveUI();renderFilters();renderTrophies();$('#q').focus();return}
+  if(a==='lang'){setLang(LANG==='en'?'tr':'en');return}
+  if(a==='sheet'){openSheet();return}
+  if(a==='close'){closeSheet();return}
+  if(a==='reset'){$('#resetAsk').hidden=false;return}
+  if(a==='reset-no'){$('#resetAsk').hidden=true;return}
+  if(a==='reset-yes'){S=def();sess.clear();save();$('#resetAsk').hidden=true;renderAll();return}
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.act==='set'){S.n[el.dataset.k]=Math.max(0,Math.floor(+el.value||0));save();renderAll()}});
+let qt=0;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{Q=norm(e.target.value.trim());renderTrophies()},120)});
+
+/* ---------- hesaba kayıt (Claude içindeyken) ---------- */
+
+function setSync(s){syncState=s;const el=$('#sync');if(el)el.textContent=L.sync[s]||''}
+let ref=null,writing=false,dirty=false,qtimer=0,retried=false;
+function queueRemote(){if(!ref)return;clearTimeout(qtimer);qtimer=setTimeout(pushRemote,900)}
+async function pushRemote(){
+  if(!ref)return;if(writing){dirty=true;return}
+  writing=true;setSync('saving');
+  try{await ref.set(JSON.parse(JSON.stringify(S)));setSync('cloud');retried=false}
+  catch(e){const c=e&&e.code;if(c==='unavailable'&&!retried){retried=true;writing=false;setTimeout(pushRemote,1200+Math.random()*1500);return}
+    if(c==='invalid_argument'||c==='not_granted'||c==='revoked'||c==='capability_disabled'){ref=null;setSync('local')}else setSync('error')}
+  writing=false;if(dirty){dirty=false;pushRemote()}
+}
+(async()=>{
+  try{
+    if(!window.claude||typeof claude.use!=='function'){setSync('local');return}
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){setSync('local');return}
+    const uid=await user.id();if(!uid){setSync('local');return}
+    const r=db.doc('data/users/'+uid+'/progress');
+    const to=setTimeout(()=>setSync('slow'),10000);
+    const snap=await r.get();clearTimeout(to);ref=r;
+    const d=snap.exists?snap.data():null;
+    if(d&&(d.t||0)>(S.t||0)){S=fix(JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();setSync('cloud')}
+    else if(S.t&&(!d||S.t>(d.t||0)||d.v!==2))pushRemote();
+    else setSync('cloud');
+  }catch(e){setSync('local')}
+})();
+
+applyStatic();renderFilters();renderAll();route();
+}
+</script>
+</body>
+</html>
